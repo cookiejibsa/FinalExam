@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>통합과학 · 시스템과 상호작용 — 시험 대비 총정리</title>
+<style>
+  :root{
+    --earth:#2e7d5b; --earth-l:#e3f4ec;
+    --rock:#a0522d; --rock-l:#f6e9e1;
+    --phys:#1565c0; --phys-l:#e3edfa;
+    --life:#8e24aa; --life-l:#f4e6f8;
+    --ink:#1d2330; --muted:#5c6675; --line:#dfe3ea;
+    --warn:#c62828; --warn-l:#fdeaea;
+    --gold:#b8860b; --gold-l:#fbf3da;
+    --bg:#f4f6f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;letter-spacing:-.2px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 90px}
+  /* HERO */
+  header.hero{background:linear-gradient(135deg,#0f2027,#203a43 45%,#2c5364);
+    color:#fff;padding:46px 22px 38px;border-radius:0 0 26px 26px;text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  header.hero h1{margin:0;font-size:2.05rem;letter-spacing:-1px}
+  header.hero p{margin:10px 0 0;opacity:.9;font-size:1.02rem}
+  .hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .hero-tags span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+    padding:6px 13px;border-radius:30px;font-size:.82rem}
+  /* TOC */
+  nav.toc{background:var(--card);border-radius:16px;padding:20px 22px;margin:-26px auto 34px;
+    max-width:960px;box-shadow:0 6px 22px rgba(20,30,50,.09);position:relative;z-index:2}
+  nav.toc h2{margin:0 0 12px;font-size:1.05rem;color:var(--muted)}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+  .toc-grid a{display:block;padding:11px 14px;border-radius:10px;text-decoration:none;
+    color:var(--ink);font-weight:600;font-size:.92rem;border:1px solid var(--line);transition:.15s}
+  .toc-grid a:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .toc-grid a small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .t-earth{border-left:5px solid var(--earth)} .t-rock{border-left:5px solid var(--rock)}
+  .t-phys{border-left:5px solid var(--phys)} .t-life{border-left:5px solid var(--life)}
+  /* SECTION */
+  section{background:var(--card);border-radius:18px;padding:26px 26px 30px;margin:0 0 30px;
+    box-shadow:0 4px 18px rgba(20,30,50,.06)}
+  .sec-head{display:flex;align-items:center;gap:14px;margin:-26px -26px 22px;padding:18px 26px;
+    border-radius:18px 18px 0 0;color:#fff}
+  .sec-head .num{background:rgba(255,255,255,.22);width:42px;height:42px;border-radius:11px;
+    display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
+  .sec-head h2{margin:0;font-size:1.35rem}
+  .sec-head .pg{margin-left:auto;font-size:.78rem;opacity:.85;background:rgba(0,0,0,.15);
+    padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .h-earth{background:linear-gradient(100deg,#2e7d5b,#3fa176)}
+  .h-rock{background:linear-gradient(100deg,#a0522d,#c1764a)}
+  .h-phys{background:linear-gradient(100deg,#1565c0,#3d8be0)}
+  .h-life{background:linear-gradient(100deg,#8e24aa,#b34fd0)}
+  h3{font-size:1.12rem;margin:26px 0 12px;padding-left:12px;border-left:5px solid var(--ink)}
+  .earth h3{border-color:var(--earth)} .rock h3{border-color:var(--rock)}
+  .phys h3{border-color:var(--phys)} .life h3{border-color:var(--life)}
+  h4{font-size:1rem;margin:18px 0 8px;color:var(--muted)}
+  p{margin:8px 0}
+  ul{margin:8px 0;padding-left:22px} li{margin:5px 0}
+  /* KEY blank fill */
+  .fill{font-weight:700}
+  .term{font-weight:800;color:var(--ink)}
+  .earth .term{color:var(--earth)} .rock .term{color:var(--rock)}
+  .phys .term{color:var(--phys)} .life .term{color:var(--life)}
+  /* cards & callouts */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fff}
+  .card h5{margin:0 0 8px;font-size:.98rem}
+  .tip{background:var(--warn-l);border:1px solid #f3c2c2;border-radius:12px;padding:13px 16px;margin:16px 0}
+  .tip b{color:var(--warn)}
+  .tip::before{content:"⚠️ 시험 포인트  ";font-weight:800;color:var(--warn)}
+  .note{background:#eef6ff;border:1px solid #cfe3fb;border-radius:12px;padding:12px 16px;margin:14px 0}
+  .note::before{content:"💡  ";font-weight:700}
+  .mem{background:#fff8e1;border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;margin:14px 0}
+  /* table */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;overflow:hidden;border-radius:10px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:center;vertical-align:middle}
+  thead th{background:var(--ink);color:#fff;font-weight:700}
+  .earth thead th{background:var(--earth)} .rock thead th{background:var(--rock)}
+  .phys thead th{background:var(--phys)} .life thead th{background:var(--life)}
+  tbody tr:nth-child(even){background:#f7f9fb}
+  td.lab{font-weight:700;background:#eef1f5}
+  /* formula */
+  .formula{background:#0f1b2d;color:#eaf2ff;border-radius:12px;padding:16px 18px;margin:14px 0;
+    font-family:"Cambria Math","Times New Roman",serif;font-size:1.12rem;text-align:center;letter-spacing:.3px}
+  .formula .v{color:#ffd166} .formula small{color:#9fb3c8;font-size:.82rem}
+  .ex{border:2px solid var(--phys);border-radius:13px;padding:0;margin:18px 0;overflow:hidden}
+  .ex .ex-h{background:var(--phys);color:#fff;padding:9px 16px;font-weight:800}
+  .ex .ex-b{padding:15px 18px}
+  .ex .step{background:#f3f7fd;border-left:4px solid var(--phys);padding:9px 13px;margin:9px 0;border-radius:0 8px 8px 0}
+  .ex .ans{display:inline-block;background:#dff3e6;color:#1b7a44;font-weight:800;padding:3px 12px;border-radius:7px;margin-top:4px}
+  code{background:#eef1f5;padding:2px 7px;border-radius:5px;font-family:"Consolas",monospace;font-size:.92em}
+  /* layered diagrams */
+  .layers{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;margin:14px 0;border:1px solid var(--line)}
+  .layers div{padding:11px 14px;color:#fff;font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;align-items:center}
+  .layers div small{font-weight:400;opacity:.92}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .flow .box{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;text-align:center;font-size:.9rem}
+  .flow .arr{font-size:1.4rem;color:var(--muted)}
+  .badge{display:inline-block;background:var(--ink);color:#fff;font-size:.72rem;padding:2px 9px;border-radius:20px;margin-left:6px;vertical-align:middle}
+  .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .pill{background:#eef1f5;border-radius:20px;padding:5px 13px;font-size:.85rem;font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+  .anchor{scroll-margin-top:14px}
+  /* ===== interactive / viz ===== */
+  .viz{background:#fbfcfe;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+  .viz>h5{margin:0 0 12px;font-size:1.02rem;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .viz .tag{background:var(--ink);color:#fff;font-size:.68rem;padding:3px 9px;border-radius:20px;font-weight:700}
+  .ctrl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:11px}
+  .ctrl label{font-size:.82rem;font-weight:700;display:flex;flex-direction:column;gap:5px}
+  .ctrl input[type=range]{width:170px;accent-color:var(--phys);cursor:pointer}
+  .ctrl input[type=number]{width:78px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-size:.92rem}
+  .ctrl .val{color:var(--phys);font-weight:800}
+  .ctrl small{font-weight:500;color:var(--muted)}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .btn{background:var(--phys);color:#fff;border:0;border-radius:8px;padding:8px 15px;font-weight:700;cursor:pointer;font-size:.85rem}
+  .btn.alt{background:#fff;color:var(--phys);border:2px solid var(--phys)}
+  .btn.g{background:var(--earth)} .btn.p{background:var(--life)} .btn.r{background:var(--rock)}
+  .btn:active{transform:translateY(1px)}
+  .readout{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .readout .r{background:#0f1b2d;color:#eaf2ff;border-radius:10px;padding:9px 15px;font-size:.84rem;line-height:1.4}
+  .readout .r b{color:#ffd166;font-size:1.15rem;display:block}
+  svg{max-width:100%;height:auto;display:block}
+  .vizflex{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .vizflex>div{flex:1;min-width:240px}
+  .stepbox{background:#f3f7fd;border-left:4px solid var(--phys);border-radius:0 8px 8px 0;padding:9px 13px;margin:8px 0;font-size:.9rem;opacity:.35;transition:.25s}
+  .stepbox.on{opacity:1;background:#e6f0fc}
+  .organelle-info{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-top:10px;min-height:62px;font-size:.92rem}
+  .organelle-info b{color:var(--life)} .organelle-info .small{color:var(--muted);font-size:.85rem}
+  .legendrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--muted)}
+  .legendrow span{display:flex;align-items:center;gap:5px}
+  .legendrow i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+  .hot{cursor:pointer;transition:.12s}
+  .hot:hover{filter:brightness(1.12)}
+  /* water cycle */
+  .watercycle{position:relative;width:380px;max-width:100%;height:380px;margin:14px auto}
+  .watercycle .ring{position:absolute;inset:34px;border:3px dashed #4aa3df;border-radius:50%;
+    animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wc-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;
+    border-radius:50%;background:radial-gradient(circle at 40% 35%,#3fa176,#1f6e4a);color:#fff;
+    display:grid;place-items:center;text-align:center;font-weight:800;font-size:.92rem;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .wc-node{position:absolute;transform:translate(-50%,-50%);width:104px;text-align:center;
+    background:#fff;border:2px solid #4aa3df;border-radius:12px;padding:8px 6px;font-size:.78rem;font-weight:700;
+    box-shadow:0 3px 9px rgba(0,0,0,.1);line-height:1.3}
+  .wc-node small{display:block;font-weight:500;color:var(--muted);font-size:.68rem}
+  .wc-arrow{position:absolute;transform:translate(-50%,-50%);color:#1f7ab8;font-size:1.5rem;font-weight:900}
+  /* DNA converter */
+  .dnaseq{font-family:Consolas,monospace;font-size:1.15rem;letter-spacing:3px;display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+  .dnaseq b{display:inline-grid;place-items:center;width:30px;height:34px;border-radius:6px;color:#fff;font-weight:800}
+  .bA{background:#e74c3c}.bT{background:#3498db}.bG{background:#27ae60}.bC{background:#e67e22}.bU{background:#8e44ad}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🌍 통합과학 · 시스템과 상호작용</h1>
+  <p>지구시스템 &nbsp;·&nbsp; 지권의 변화 &nbsp;·&nbsp; 역학 시스템 &nbsp;·&nbsp; 생명 시스템 — 시험 대비 총정리</p>
+  <div class="hero-tags">
+    <span>교과서 96~141쪽</span><span>빈칸 정답 포함</span><span>손글씨 예제 복원</span><span>시각화 + 핵심 포인트</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>📑 목차 (흐름순)</h2>
+  <div class="toc-grid">
+    <a class="t-earth" href="#s1">01. 지구시스템의 구성과 상호작용<small>구성 요소 · 상호작용 · 에너지·물·탄소 순환</small></a>
+    <a class="t-rock" href="#s2">02. 지권의 변화와 영향<small>지진·화산 · 판 구조론 · 판 경계</small></a>
+    <a class="t-phys" href="#s3">역학 ① 중력을 받는 물체의 운동<small>중력 · 자유낙하 · 포물선 · 원운동</small></a>
+    <a class="t-phys" href="#s4">역학 ② 운동과 충돌<small>관성 · 운동량 · 충격량 · 안전장치</small></a>
+    <a class="t-life" href="#s5">생명 ① 생명 시스템과 화학 반응<small>세포 · 세포막 · 확산·삼투 · 효소</small></a>
+    <a class="t-life" href="#s6">생명 ② 정보의 흐름<small>유전자·단백질 · 생명중심원리 · 전사·번역</small></a>
+  </div>
+  <div class="note" style="margin-top:14px"><b>표기 규칙</b> — 핵심 용어는 <span class="term">색 굵은 글씨</span>로 표시했습니다.</div>
+</nav>
+
+<!-- ===================== 01 지구시스템 ===================== -->
+<section class="earth anchor" id="s1">
+  <div class="sec-head h-earth"><div class="num">01</div><h2>지구시스템의 구성과 상호작용</h2><span class="pg">교과서 96~101쪽</span></div>
+
+  <h3>1. 지구시스템의 구성 요소와 특징</h3>
+  <p><span class="term">시스템</span>: 여러 구성 요소가 모여 <span class="fill">상호작용</span>하면서 균형을 유지하는 체계.</p>
+  <ul>
+    <li><b>태양계</b>: 태양을 중심으로 행성·위성·소행성·혜성 등으로 구성되어 상호작용하는 체계.</li>
+    <li>지구는 태양계의 구성 요소이면서, 지구 자체로도 하나의 시스템을 이룬다.</li>
+  </ul>
+
+  <h4>지구시스템의 5대 구성 요소</h4>
+  <p>각 구성 요소는 서로 상호작용하며, <b>지권·기권·수권은 성층(층상) 구조</b>를 이룬다.</p>
+  <div class="grid3">
+    <div class="card"><h5>🪨 지권</h5>겉 부분 + 내부를 포함. <b>4개 층</b>(지각·맨틀·외핵·내핵)으로 구분. <b>외핵은 액체 상태.</b></div>
+    <div class="card"><h5>🌬️ 기권</h5>대기가 분포하는 영역. <b>4개 층</b>으로 구분. <b>성층권</b>에는 <span class="fill">오존층</span>이 존재.</div>
+    <div class="card"><h5>💧 수권</h5>빙하 포함, 물이 분포하는 영역. <b>해수는 3개 층</b>으로 구분.</div>
+    <div class="card"><h5>🌱 생물권</h5>지구의 모든 생명체. 지권·기권·수권에 걸쳐 분포.</div>
+    <div class="card"><h5>☀️ 외권</h5>기권 바깥 영역. <span class="fill">태양</span> 에너지는 외권을 통해 지구로 들어온다.</div>
+  </div>
+
+  <h4>층상 구조 한눈에 보기</h4>
+  <div class="grid3">
+    <div>
+      <p style="text-align:center;font-weight:700;color:var(--rock)">▲ 지권 (깊이)</p>
+      <div class="layers">
+        <div style="background:#7a4a2a">지각 <small>~5–35 km</small></div>
+        <div style="background:#9c6b3f">맨틀 <small>~2900 km</small></div>
+        <div style="background:#c0392b">외핵 <small>~5100 km · <b>액체</b></small></div>
+        <div style="background:#922b21">내핵 <small>~6400 km · 고체</small></div>
+      </div>
+    </div>
+    <div>
+      <p style="text-align:center;font-weight:700;color:var(--phys)">▲ 기권 (높이·기온)</p>
+      <div class="layers">
+        <div style="background:#1f6fb2">열권 <small>~80 km 이상</small></div>
+        <div style="background:#3d8bce">중간권 <small>50~80 km</small></div>
+        <div style="background:#5fa8dc">성층권 <small>10~50 km · <b>오존층</b></small></div>
+        <div style="background:#85c1e9;color:#0d3b66">대류권 <small>0~10 km · 기상현상</small></div>
+      </div>
+    </div>
+    <div>
+      <p style="text-align:center;font-weight:700;color:var(--earth)">▲ 수권 (수온)</p>
+      <div class="layers">
+        <div style="background:#16a085">혼합층 <small>표층·바람 혼합</small></div>
+        <div style="background:#138d75">수온약층 <small>깊이↓ 수온 급감</small></div>
+        <div style="background:#0e6655">심해층 <small>수온 낮고 일정</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">기권 기온 그래프는 <b>높이에 따라 ↓↑↓↑로 꺾이며</b> 4개 층을 나눈다(오존층이 성층권 기온을 높임). 수권은 깊어질수록 수온이 떨어지는 <b>수온약층</b>이 위·아래 층을 안정적으로 가른다.</div>
+
+  <div class="viz">
+    <h5>📈 기권·수권 온도 그래프 <span class="tag">SVG 시각화</span></h5>
+    <div class="vizflex">
+      <div>
+        <p style="text-align:center;font-weight:700;color:var(--phys);margin:0 0 4px">기권 — 높이에 따른 기온</p>
+        <svg viewBox="0 0 480 360" role="img" aria-label="기권 기온 그래프">
+          <!-- layer bands -->
+          <rect x="60" y="302" width="380" height="28" fill="#cfe8f7"/>
+          <rect x="60" y="205" width="380" height="97" fill="#bfe0cf"/>
+          <rect x="60" y="130" width="380" height="75" fill="#d9c7ec"/>
+          <rect x="60" y="30"  width="380" height="100" fill="#f3d3c4"/>
+          <!-- axes -->
+          <line x1="60" y1="30" x2="60" y2="330" stroke="#333" stroke-width="1.5"/>
+          <line x1="60" y1="330" x2="440" y2="330" stroke="#333" stroke-width="1.5"/>
+          <!-- x gridlines -->
+          <g font-size="10" fill="#555" text-anchor="middle">
+            <line x1="87"  y1="30" x2="87"  y2="330" stroke="#fff" stroke-dasharray="3 3"/>
+            <line x1="195" y1="30" x2="195" y2="330" stroke="#fff" stroke-dasharray="3 3"/>
+            <line x1="304" y1="30" x2="304" y2="330" stroke="#fff" stroke-dasharray="3 3"/>
+            <text x="87"  y="345">-90</text><text x="195" y="345">-50</text>
+            <text x="304" y="345">0</text><text x="412" y="345">40</text>
+            <text x="250" y="358" font-weight="700">기온(℃)</text>
+          </g>
+          <!-- y labels (height) -->
+          <g font-size="10" fill="#555" text-anchor="end">
+            <text x="55" y="333">0</text><text x="55" y="283">11</text>
+            <text x="55" y="208">50</text><text x="55" y="133">80</text><text x="55" y="33">120 km</text>
+          </g>
+          <!-- temperature profile -->
+          <polyline points="372,330 179,302 179,280 326,205 87,130 440,30"
+            fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- ozone marker -->
+          <circle cx="260" cy="250" r="6" fill="#7d3c98"/>
+          <text x="270" y="254" font-size="11" font-weight="700" fill="#7d3c98">오존층</text>
+          <!-- layer names -->
+          <g font-size="11" font-weight="700" text-anchor="end">
+            <text x="435" y="320" fill="#1f6fb2">대류권</text>
+            <text x="435" y="260" fill="#138d75">성층권</text>
+            <text x="435" y="172" fill="#7d3c98">중간권</text>
+            <text x="435" y="60"  fill="#c0392b">열권</text>
+          </g>
+        </svg>
+        <div class="legendrow"><span><i style="background:#cfe8f7"></i>대류권(기상)</span><span><i style="background:#bfe0cf"></i>성층권(오존)</span><span><i style="background:#d9c7ec"></i>중간권</span><span><i style="background:#f3d3c4"></i>열권</span></div>
+      </div>
+      <div>
+        <p style="text-align:center;font-weight:700;color:var(--earth);margin:0 0 4px">수권(해수) — 깊이에 따른 수온</p>
+        <svg viewBox="0 0 480 360" role="img" aria-label="수권 수온 그래프">
+          <rect x="60" y="30"  width="380" height="30"  fill="#aed9d0"/>
+          <rect x="60" y="60"  width="380" height="150" fill="#7fc1e3"/>
+          <rect x="60" y="210" width="380" height="120" fill="#3f6f8f"/>
+          <line x1="60" y1="30" x2="60" y2="330" stroke="#333" stroke-width="1.5"/>
+          <line x1="60" y1="30" x2="440" y2="30" stroke="#333" stroke-width="1.5"/>
+          <g font-size="10" fill="#444" text-anchor="middle">
+            <line x1="187" y1="30" x2="187" y2="330" stroke="#fff" stroke-dasharray="3 3"/>
+            <line x1="313" y1="30" x2="313" y2="330" stroke="#fff" stroke-dasharray="3 3"/>
+            <text x="60" y="22">0</text><text x="187" y="22">10</text><text x="313" y="22">20</text><text x="430" y="22">30 ℃</text>
+            <text x="250" y="14" font-weight="700">수온(℃) →</text>
+          </g>
+          <g font-size="10" fill="#fff" text-anchor="end">
+            <text x="55" y="33" fill="#444">0</text><text x="55" y="183" fill="#444">1000</text><text x="55" y="333" fill="#444">2000 m</text>
+          </g>
+          <polyline points="376,30 376,45 111,180 111,330"
+            fill="none" stroke="#0b3d62" stroke-width="3.5" stroke-linejoin="round"/>
+          <g font-size="11" font-weight="700" text-anchor="start">
+            <text x="120" y="50" fill="#0e6655">혼합층</text>
+            <text x="250" y="120" fill="#155e8a">수온약층</text>
+            <text x="120" y="280" fill="#fff">심해층</text>
+          </g>
+        </svg>
+        <div class="legendrow"><span><i style="background:#aed9d0"></i>혼합층(따뜻·일정)</span><span><i style="background:#7fc1e3"></i>수온약층(급감)</span><span><i style="background:#3f6f8f"></i>심해층(차갑고 일정)</span></div>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">두 그래프 모두 <b>꺾이는 지점이 곧 층의 경계</b>. 기권은 기온이 오르내리며 안정/불안정이 교대로 나타나고, 수권은 <b>바람이 닿는 혼합층 → 급감하는 수온약층 → 차가운 심해층</b> 순서. 수온약층은 위아래 물 섞임을 막아 매우 안정하다.</div>
+  </div>
+
+  <h3>2. 지구시스템의 상호작용과 자연 현상</h3>
+  <p>각 권역은 서로 영향을 주고받으며 다양한 자연 현상을 일으킨다.</p>
+  <ul>
+    <li><b>지권 → 기권·수권</b>: 화산 활동으로 분출된 <span class="fill">화산재</span>는 지구의 기온을 변하게 하고, 오랜 시간에 걸쳐 수질을 변화시키기도 한다.</li>
+    <li><b>수권 → 기권·지권</b>: 수권에서 증발한 <span class="fill">수증기</span>는 구름을 만들고 때때로 태풍을 발생시키며, 수권의 물은 지표를 흐르며 지형을 변화시킨다.</li>
+    <li><b>기권 ↔ 생물권·수권</b>: 기권의 이산화 탄소는 식물에 흡수되어 <span class="fill">광합성</span>에 이용되고, 기권의 바람은 수권의 바다에서 해류·파도를 발생시킨다.</li>
+  </ul>
+
+  <h3>3. 지구시스템의 상호작용과 에너지 흐름</h3>
+  <h4>(1) 지구시스템의 3대 에너지원</h4>
+  <table>
+    <thead><tr><th>에너지원</th><th>특징 / 하는 일</th></tr></thead>
+    <tbody>
+      <tr><td class="lab"><span class="fill">태양 에너지</span></td><td>에너지원 중 <b>가장 많은 양</b>, 모든 권역에 영향. 날씨 변화·생명 활동에 관여.</td></tr>
+      <tr><td class="lab">지구 내부 에너지</td><td>맨틀 대류 → 지진·화산 활동. <span class="fill">외핵</span>의 운동을 일으켜 <b>지구 자기장</b>이 형성되게 함.</td></tr>
+      <tr><td class="lab">조력 에너지</td><td>달·태양이 지구에 작용하는 힘. <b>밀물·썰물</b>로 해수면 높이를 바꾸고 해안 지형·생태계에 영향.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>(2) 물의 순환 — 태양 에너지의 흐름과 함께 일어남 <span class="badge">원형 순환</span></h4>
+  <div class="viz">
+    <h5>💧 물의 순환 고리 <span class="tag">시계 방향으로 끝없이 순환</span></h5>
+    <div class="watercycle" aria-label="물의 순환 원형 다이어그램">
+      <div class="ring"></div>
+      <div class="wc-center">☀️<br>물의 순환<br><small style="font-weight:600;font-size:.7rem">태양 에너지가 원동력</small></div>
+      <!-- nodes around circle -->
+      <div class="wc-node" style="left:190px;top:30px">증발<small>수권→기권<br>(태양E 흡수)</small></div>
+      <div class="wc-node" style="left:330px;top:108px">수증기·응결<small>구름 형성<br>(E 방출)</small></div>
+      <div class="wc-node" style="left:330px;top:272px">강수<small>비·눈으로<br>지권·수권에</small></div>
+      <div class="wc-node" style="left:190px;top:350px">지표수 흐름<small>풍화·침식<br>지형 변화</small></div>
+      <div class="wc-node" style="left:50px;top:272px">생물 이용·침투<small>생명 유지<br>지하로 스밈</small></div>
+      <div class="wc-node" style="left:50px;top:108px">증산·증발<small>식물→기권<br>다시 수증기</small></div>
+      <!-- clockwise arrows at midpoints -->
+      <div class="wc-arrow" style="left:268px;top:55px;transform:translate(-50%,-50%) rotate(30deg)">➤</div>
+      <div class="wc-arrow" style="left:345px;top:190px;transform:translate(-50%,-50%) rotate(90deg)">➤</div>
+      <div class="wc-arrow" style="left:268px;top:325px;transform:translate(-50%,-50%) rotate(150deg)">➤</div>
+      <div class="wc-arrow" style="left:112px;top:325px;transform:translate(-50%,-50%) rotate(210deg)">➤</div>
+      <div class="wc-arrow" style="left:35px;top:190px;transform:translate(-50%,-50%) rotate(270deg)">➤</div>
+      <div class="wc-arrow" style="left:112px;top:55px;transform:translate(-50%,-50%) rotate(330deg)">➤</div>
+    </div>
+    <div class="note" style="margin-bottom:0">물은 한 방향으로 흘러 사라지지 않고 <b>증발→응결→강수→유출→다시 증발</b>로 닫힌 고리를 이룬다. 가운데 점선 원이 도는 것은 끊임없는 순환을 뜻한다.</div>
+  </div>
+  <ul>
+    <li>지표로 이동한 물은 생물의 <span class="fill">생명 유지</span>에 이용되고, 풍화·침식을 일으켜 지형을 변화시킨다.</li>
+    <li>지권·수권의 물 일부는 증발하여 다시 기권으로 이동.</li>
+    <li>식물에 흡수된 물은 <span class="fill">증산 작용</span>으로 다시 기권으로 이동.</li>
+  </ul>
+  <div class="note">물이 순환하고 에너지가 흐르는 과정에서 <b>지표의 변화·날씨의 변화</b> 등이 일어난다.</div>
+
+  <h4>(3) 탄소 순환 — 권역별 탄소의 존재 형태</h4>
+  <table>
+    <thead><tr><th>권역</th><th>기권</th><th>수권</th><th>지권</th><th>생물권</th></tr></thead>
+    <tbody><tr><td class="lab">존재 형태</td><td>이산화 탄소, 메테인</td><td>탄산 이온</td><td>석회암, 화석 연료</td><td>유기물</td></tr></tbody>
+  </table>
+  <ul>
+    <li>수권의 <b>탄산 이온</b>은 칼슘 이온과 결합 → 탄산염으로 해저 퇴적 → 오랜 시간 지나 <span class="fill">석회암</span>으로 지권에 존재.</li>
+    <li>생물권의 식물은 광합성으로 이산화 탄소를 흡수해 유기물을 만들고, 죽으면 <b>화석 연료</b>가 되기도 함.</li>
+    <li>화석 연료가 연소하거나 <span class="fill">지구 내부 에너지</span>가 방출되어 화산이 폭발할 때 → 이산화 탄소가 기권으로 방출.</li>
+    <li>해수가 흡수한 태양 에너지는 수온을 상승시키며 이산화 탄소를 기권으로 방출.</li>
+  </ul>
+  <div class="tip"><b>탄소 순환 출제 1순위</b> — 권역별 존재 형태 짝짓기(기권=CO₂·메테인 / 수권=탄산이온 / 지권=석회암·화석연료 / 생물권=유기물)와 “석회암↔탄산이온”, “광합성↔호흡” 화살표 방향. 화산·연소·해수 가열은 모두 <b>기권으로 CO₂ 방출</b>!</div>
+</section>
+
+<!-- ===================== 02 지권의 변화 ===================== -->
+<section class="rock anchor" id="s2">
+  <div class="sec-head h-rock"><div class="num">02</div><h2>지권의 변화와 영향</h2><span class="pg">교과서 102~107쪽</span></div>
+
+  <h3>1. 지진과 화산 활동</h3>
+  <ul>
+    <li><b>지진·화산</b>: 한 지점에 축적되어 있던 <span class="fill">지구 내부 에너지</span>가 급격히 방출될 때 일어나는 현상.</li>
+    <li>화산이 분출할 때 지구 내부 물질이 함께 방출되기도 한다.</li>
+    <li>지구상의 <b>특정 지역(판의 경계)</b>에서 자주 일어난다.</li>
+  </ul>
+  <h4>지진대와 화산대</h4>
+  <ul>
+    <li><b>지진대</b>: 지진이 자주 일어나는 지역.</li>
+    <li><span class="fill">화산대</span>: 화산 활동이 자주 일어나는 지역.</li>
+    <li>지진대와 화산대는 거의 일치하며, 주로 대륙의 <span class="fill">경계부(판의 경계)</span>에 <b>띠 모양</b>으로 분포.</li>
+    <li><b>환태평양 화산대</b>: 태평양을 중심으로 대륙 경계 부근에 존재, 지구 전체 화산 활동의 <b>약 80 %</b>가 일어남.</li>
+  </ul>
+
+  <h3>2. 판 구조론</h3>
+  <h4>(1) 판의 구조</h4>
+  <ul>
+    <li><b>판(암석권)</b>: 지구 표면에서 구분되는 크고 작은 여러 조각으로, <b>지각 + 맨틀 윗부분</b>을 포함하는 단단한 층.</li>
+    <li><span class="fill">연약권</span>: 암석권 아래 약 <b>100 km~400 km</b> 구간. 맨틀 물질이 부분적으로 용융되어 유동성이 있음 ⇒ 대류가 일어나 <b>판이 움직이는 원동력</b>이 된다.</li>
+  </ul>
+  <div class="layers">
+    <div style="background:#6b8e23">판 (암석권) <small>지각 + 맨틀 최상부 · 0 km</small></div>
+    <div style="background:#a0522d">연약권 <small>약 100~400 km · 부분 용융·유동성 → 맨틀 대류</small></div>
+    <div style="background:#7a4a2a">하부 맨틀 <small>~400 km 아래</small></div>
+  </div>
+  <div class="mem">밀도 비교: <b>해양판 &gt; 대륙판</b> (해양판이 더 무겁다) → 수렴형 경계에서 해양판이 아래로 섭입.</div>
+
+  <h4>(2) 판 구조론</h4>
+  <p>지진·화산 활동 같은 <b>지권의 변화를 판의 움직임으로 설명</b>하는 이론. 지구 표면은 여러 개의 판으로 이루어져 있고, 각 판은 <span class="fill">맨틀 대류</span>를 따라 이동하며 판 경계에서 지각 변동이 일어난다.</p>
+
+  <h3>3. 판 경계와 지권의 변화 <span class="badge">최빈출</span></h3>
+  <table>
+    <thead><tr><th>경계</th><th>판의 움직임</th><th>지각 변동</th><th>발달 지형</th><th>대표적인 예</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">발산형</td><td>맨틀 대류 <b>상승</b> → 두 판이 <b>멀어짐</b> (새 판 생성)</td><td>지진·화산 모두 자주</td><td>해령, <span class="fill">열곡(열곡대)</span></td><td>대서양 중앙 해령, 동아프리카 열곡대</td></tr>
+      <tr><td class="lab">수렴형<br>(해양–대륙)</td><td>맨틀 대류 <b>하강</b> → 가까워짐. 밀도 큰 <b>해양판이 섭입</b></td><td>지진·화산 활발</td><td>해구, <span class="fill">호상 열도</span>, 습곡 산맥</td><td>페루–칠레 해구, 알류산 열도, 안데스산맥</td></tr>
+      <tr><td class="lab">수렴형<br>(대륙–대륙)</td><td>두 대륙판 충돌 (섭입 X)</td><td>주로 <span class="fill">지진</span> (<b>화산 활동 X</b>)</td><td>습곡 산맥</td><td>히말라야산맥</td></tr>
+      <tr><td class="lab">보존형</td><td>두 판이 <b>반대 방향으로 어긋남</b> (생성·소멸 X)</td><td>지진은 자주, <b>화산은 X</b></td><td><span class="fill">변환 단층</span></td><td>산안드레아스 단층</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>경계별 화산 유무</b>가 핵심! <b>화산이 없는</b> 경계 = ① 대륙–대륙 수렴형, ② 보존형. 둘은 <b>지진만</b> 일어난다. 발산형·해양–대륙 수렴형은 지진+화산 둘 다.</div>
+
+  <div class="viz">
+    <h5>🗺️ 판 경계별 발달 지형 단면도 <span class="tag">SVG 시각화</span></h5>
+    <div class="grid2">
+      <!-- 발산형 -->
+      <div class="card" style="padding:10px">
+        <h5 style="color:var(--rock)">① 발산형 경계 — 해령·열곡</h5>
+        <svg viewBox="0 0 440 200" aria-label="발산형 경계">
+          <rect x="0" y="0" width="440" height="200" fill="#eaf3fb"/>
+          <rect x="0" y="120" width="440" height="80" fill="#c8884f"/>
+          <!-- ridge -->
+          <polygon points="180,120 220,86 260,120" fill="#8a5a2b"/>
+          <polygon points="220,86 232,104 208,104" fill="#5a3a1a"/>
+          <!-- rift valley -->
+          <polygon points="214,104 226,104 222,118 218,118" fill="#3a2410"/>
+          <!-- plates -->
+          <rect x="0" y="120" width="178" height="14" fill="#7a4a25"/>
+          <rect x="262" y="120" width="178" height="14" fill="#7a4a25"/>
+          <!-- magma -->
+          <path d="M220 200 L220 118" stroke="#e74c3c" stroke-width="7"/>
+          <polygon points="220,108 213,124 227,124" fill="#e74c3c"/>
+          <!-- spreading arrows -->
+          <g stroke="#1d2330" stroke-width="3" marker-end="url(#arRk)">
+            <line x1="150" y1="150" x2="95" y2="150"/>
+            <line x1="290" y1="150" x2="345" y2="150"/>
+          </g>
+          <!-- mantle convection -->
+          <path d="M150 195 Q120 160 150 130" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M290 195 Q320 160 290 130" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+          <g font-size="12" font-weight="700">
+            <text x="222" y="78" text-anchor="middle" fill="#5a3a1a">해령</text>
+            <text x="222" y="150" text-anchor="middle" fill="#fff">열곡</text>
+            <text x="230" y="190" fill="#e74c3c">마그마 상승</text>
+          </g>
+          <defs><marker id="arRk" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#1d2330"/></marker></defs>
+        </svg>
+        <p style="font-size:.82rem;margin:6px 0 0">두 판이 멀어지며 <b>새 판 생성</b> · 지진+화산 · 예) 대서양 중앙 해령</p>
+      </div>
+      <!-- 수렴형 해양-대륙 -->
+      <div class="card" style="padding:10px">
+        <h5 style="color:var(--rock)">② 수렴형(해양–대륙) — 해구·호상열도·습곡산맥</h5>
+        <svg viewBox="0 0 460 250" aria-label="수렴형 해양 대륙 경계 단면도">
+          <!-- sky -->
+          <rect x="0" y="0" width="460" height="120" fill="#e8f2fb"/>
+          <!-- mantle / asthenosphere -->
+          <rect x="0" y="150" width="460" height="100" fill="#e3a766"/>
+          <text x="380" y="240" font-size="11" font-weight="700" fill="#8a4d18">맨틀(연약권)</text>
+          <!-- sea water -->
+          <rect x="0" y="92" width="206" height="20" fill="#6aa9d6"/>
+          <line x1="0" y1="92" x2="206" y2="92" stroke="#bcdcf2" stroke-width="2"/>
+          <!-- oceanic lithosphere + subducting slab -->
+          <polygon points="0,112 200,112 300,205 264,214 196,150 0,148" fill="#46545f"/>
+          <!-- continental lithosphere (thick) -->
+          <polygon points="218,108 280,101 305,101 320,58 336,101 360,97 460,92 460,210 300,210 210,150 210,118" fill="#9c6b3f"/>
+          <!-- fold mountains on continent margin -->
+          <polygon points="250,101 268,76 286,101" fill="#83572c"/>
+          <polygon points="270,101 288,82 306,101" fill="#8d5f30"/>
+          <!-- trench (V, deep, at coast) -->
+          <polygon points="196,112 216,112 211,142 203,142" fill="#16222e"/>
+          <!-- volcano crater + lava -->
+          <polygon points="312,72 320,58 328,72" fill="#e74c3c"/>
+          <circle cx="320" cy="60" r="3" fill="#ffb300"/>
+          <!-- magma path + chamber -->
+          <path d="M250 178 Q295 150 318 78" fill="none" stroke="#e74c3c" stroke-width="5" stroke-dasharray="6 4"/>
+          <ellipse cx="300" cy="140" rx="16" ry="9" fill="#e74c3c" opacity=".85"/>
+          <!-- Benioff zone earthquakes (천발→심발) -->
+          <g fill="#ffd23f" stroke="#7a5c00" stroke-width="1">
+            <circle cx="182" cy="120" r="4.5"/><circle cx="210" cy="138" r="4.5"/>
+            <circle cx="236" cy="160" r="4.5"/><circle cx="260" cy="182" r="4.5"/><circle cx="282" cy="200" r="4.5"/>
+          </g>
+          <!-- convergence arrows -->
+          <g stroke="#10202e" stroke-width="5" marker-end="url(#arRk2)">
+            <line x1="60" y1="128" x2="135" y2="128"/>
+            <line x1="430" y1="128" x2="372" y2="128"/>
+          </g>
+          <!-- labels -->
+          <g font-weight="700">
+            <text x="20" y="106" font-size="12" fill="#0a3a5e">해양판</text>
+            <text x="408" y="128" font-size="12" fill="#fff">대륙판</text>
+            <text x="150" y="158" font-size="11" fill="#fff">해구</text>
+            <text x="320" y="46" font-size="12" fill="#c0392b" text-anchor="middle">화산(호상열도)</text>
+            <text x="265" y="74" font-size="10" fill="#5a3a1a" text-anchor="middle">습곡산맥</text>
+            <text x="235" y="178" font-size="10" fill="#fff" transform="rotate(40 235 178)">섭입대</text>
+            <text x="300" y="132" font-size="10" fill="#fff" text-anchor="middle">마그마</text>
+            <text x="190" y="232" font-size="10" fill="#7a5c00">● 천발→심발 지진</text>
+          </g>
+          <defs><marker id="arRk2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#10202e"/></marker></defs>
+        </svg>
+        <p style="font-size:.82rem;margin:6px 0 0"><b>밀도 큰 해양판이 섭입</b> → V자 <b>해구</b>, 섭입대 따라 마그마 생성 → 해구에서 떨어진 곳에 <b>화산호·습곡산맥</b>. 지진은 섭입면 따라 깊어짐. 예) 안데스산맥, 페루–칠레 해구</p>
+      </div>
+      <!-- 수렴형 대륙-대륙 -->
+      <div class="card" style="padding:10px">
+        <h5 style="color:var(--rock)">③ 수렴형(대륙–대륙) — 거대 습곡산맥</h5>
+        <svg viewBox="0 0 440 200" aria-label="수렴형 대륙 대륙">
+          <rect x="0" y="0" width="440" height="200" fill="#eaf3fb"/>
+          <rect x="0" y="120" width="440" height="80" fill="#c8884f"/>
+          <!-- folded mountains in middle -->
+          <polygon points="150,120 185,55 220,120" fill="#8a5a2b"/>
+          <polygon points="190,120 225,40 260,120" fill="#7a4a25"/>
+          <polygon points="230,120 260,68 290,120" fill="#8a5a2b"/>
+          <!-- two continental plates -->
+          <rect x="0" y="120" width="150" height="16" fill="#6b4423"/>
+          <rect x="290" y="120" width="150" height="16" fill="#6b4423"/>
+          <g stroke="#1d2330" stroke-width="3" marker-end="url(#arRk3)">
+            <line x1="70" y1="150" x2="125" y2="150"/>
+            <line x1="370" y1="150" x2="315" y2="150"/>
+          </g>
+          <text x="225" y="200" text-anchor="middle" fill="#7f8c8d" font-size="11" font-weight="700">섭입 없음 → 화산 ✕, 지진만</text>
+          <text x="225" y="34" text-anchor="middle" fill="#5a3a1a" font-size="12" font-weight="700">습곡 산맥(히말라야)</text>
+          <defs><marker id="arRk3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#1d2330"/></marker></defs>
+        </svg>
+        <p style="font-size:.82rem;margin:6px 0 0">두 대륙판 충돌 → 위로 솟음 · <b>지진만</b>(화산 X) · 예) 히말라야산맥</p>
+      </div>
+      <!-- 보존형 -->
+      <div class="card" style="padding:10px">
+        <h5 style="color:var(--rock)">④ 보존형 경계 — 변환 단층</h5>
+        <svg viewBox="0 0 460 230" aria-label="보존형 경계 변환단층 평면도">
+          <!-- two plates (top-down view) -->
+          <rect x="0" y="0" width="230" height="230" fill="#cda06a"/>
+          <rect x="230" y="0" width="230" height="230" fill="#bd935a"/>
+          <text x="8" y="18" font-size="11" font-weight="700" fill="#3a2a14">▣ 위에서 본 모습(평면도)</text>
+          <!-- offset river/road showing horizontal displacement -->
+          <line x1="10" y1="78" x2="226" y2="78" stroke="#2e6da4" stroke-width="6" stroke-linecap="round"/>
+          <line x1="234" y1="150" x2="450" y2="150" stroke="#2e6da4" stroke-width="6" stroke-linecap="round"/>
+          <text x="40" y="70" font-size="10" fill="#1c4a78">강(어긋나 끊김)</text>
+          <!-- fault line (jagged, vertical) -->
+          <polyline points="230,0 224,28 236,56 224,84 236,112 224,140 236,168 224,196 230,230"
+            fill="none" stroke="#1f2d3a" stroke-width="6"/>
+          <!-- shear motion arrows (opposite, parallel to fault) -->
+          <g stroke="#10202e" stroke-width="6" marker-end="url(#arRk4)">
+            <line x1="150" y1="180" x2="150" y2="70"/>
+            <line x1="310" y1="60" x2="310" y2="170"/>
+          </g>
+          <!-- earthquake epicenters along fault (천발) -->
+          <g fill="#ffd23f" stroke="#a8870a" stroke-width="1.2">
+            <path d="M230 42 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z"/>
+            <path d="M230 112 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z"/>
+            <path d="M230 182 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z"/>
+          </g>
+          <!-- labels -->
+          <g font-weight="700">
+            <text x="244" y="20" font-size="12" fill="#fff">변환 단층</text>
+            <text x="115" y="200" font-size="11" fill="#10202e" text-anchor="middle">판 A</text>
+            <text x="345" y="200" font-size="11" fill="#10202e" text-anchor="middle">판 B</text>
+            <text x="100" y="218" font-size="10" fill="#3a2a14" text-anchor="middle">(예: 북아메리카판)</text>
+            <text x="350" y="218" font-size="10" fill="#3a2a14" text-anchor="middle">(예: 태평양판)</text>
+            <text x="270" y="100" font-size="9" fill="#a8870a">★ 천발지진</text>
+          </g>
+          <defs><marker id="arRk4" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#10202e"/></marker></defs>
+        </svg>
+        <p style="font-size:.82rem;margin:6px 0 0">두 판이 <b>수평으로 반대 방향 어긋남</b>(주향이동) → 단층 가로지른 지형이 끊겨 어긋남. <b>판 생성·소멸 X, 화산 X, 천발지진만.</b> 예) 산안드레아스 단층</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>4. 지권의 변화가 지구시스템에 미치는 영향</h3>
+  <div class="grid2">
+    <div class="card"><h5 style="color:var(--warn)">⚠️ 피해</h5>
+      생태계 파괴, 도로·건물 붕괴, 교통 마비 등 환경적·사회 경제적 피해.
+      <p style="margin-top:8px"><b>피해 저감 대책</b>: 지진계로 지진 기록 분석, 인공위성으로 <span class="fill">지각 변동</span> 관측, 내진 설계, 화산 주변 제방 쌓기, 안전 교육.</p>
+    </div>
+    <div class="card"><h5 style="color:var(--earth)">🌿 이로운 영향 (화산)</h5>
+      <ul style="margin:0">
+        <li>화산 지대의 <b>온천</b> 이용</li>
+        <li>지열 높은 지역에 <span class="fill">지열 발전소</span> 건설 → 에너지</li>
+        <li>화산 분출물 성분이 <b>토양을 비옥</b>하게</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 역학 ① 중력 ===================== -->
+<section class="phys anchor" id="s3">
+  <div class="sec-head h-phys"><div class="num">①</div><h2>중력을 받는 물체의 운동</h2><span class="pg">교과서 112~117쪽</span></div>
+
+  <div class="mem"><b>뉴턴의 운동 법칙 3가지</b> (필기 정리)
+    <ol style="margin:8px 0 0">
+      <li><b>관성의 법칙</b>: 알짜힘(합력)=0 → 자신의 운동 상태 유지. <small>(예: 버스 급정지 시 몸이 앞으로 쏠림)</small></li>
+      <li><b>힘과 가속도의 법칙</b>: <b>F = ma</b> ∴ a = F/m <small>(F:힘, m:질량, a:가속도)</small></li>
+      <li><b>작용·반작용의 법칙</b>: 물체에 힘을 가하면 물체도 같은 크기의 힘을 <b>반대 방향</b>으로 작용.</li>
+    </ol>
+  </div>
+
+  <h3>1. 중력과 역학 시스템</h3>
+  <ul>
+    <li><b>중력</b>: 일반적으로 질량이 있는 모든 물체가 <span class="fill">상호작용</span>하여 서로 끌어당기는 힘.</li>
+    <li>두 물체 사이 중력의 <b>크기는 같고 방향은 반대</b> (작용·반작용).</li>
+    <li>접촉해 있거나 멀리 떨어져 있어도 작용한다.</li>
+    <li>중력은 여러 힘이 작용해 일정한 운동 체계를 유지하는 <span class="fill">역학</span> 시스템에서 중요한 역할.</li>
+  </ul>
+  <div class="pillrow">
+    <span class="pill">번지 점프</span><span class="pill">비·눈이 내림</span><span class="pill">물이 높→낮 이동</span>
+    <span class="pill">사과 낙하</span><span class="pill">야구공이 나아가며 떨어짐</span><span class="pill">달의 공전</span>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:.85rem">▲ 중력이 작용하여 나타나는 현상</p>
+
+  <h3>2. 가속도와 가속도 운동</h3>
+  <ul>
+    <li><span class="fill">가속도</span>: 물체의 속도가 시간에 따라 변하는 정도. <b>단위 시간(1초) 동안의 속도 변화량.</b></li>
+    <li><b>가속도 운동</b>: 물체의 <b>속력이나 <span class="fill">방향</span></b>이 변하는 운동.</li>
+  </ul>
+  <div class="formula">가속도 a = <span class="v">속도 변화량 (Δv)</span> / 걸린 시간 (t) &nbsp; <small>단위: m/s²</small></div>
+  <div class="formula">F = ma = mg &nbsp;&nbsp;|&nbsp;&nbsp; 중력 가속도 <span class="v">g = 9.8 m/s²</span></div>
+
+  <h3>3. 중력에 의한 지구 표면에서의 운동</h3>
+  <div class="grid2">
+    <div class="card"><h5>⬇️ 자유 낙하 운동</h5>
+      공기 저항 무시, 지표면 근처에서 가만히 놓으면 <span class="fill">중력</span>의 작용으로 자유 낙하 → 속도가 1초마다 약 <b>9.8 m/s씩 증가</b>하는 등가속도 운동.
+      <table style="margin-top:10px;font-size:.85rem">
+        <thead><tr><th>시간</th><th>0초</th><th>1초</th><th>2초</th><th>3초</th></tr></thead>
+        <tbody><tr><td class="lab">속도</td><td>0</td><td>9.8</td><td>19.6</td><td>29.4 m/s</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card"><h5>↘️ 수평으로 던진 물체</h5>
+      <ul style="margin:0">
+        <li><b>수평 방향</b>: 힘이 작용하지 않아 <span class="fill">등속(직선)</span> 운동.</li>
+        <li><b>연직 아래 방향</b>: 일정한 중력 작용 → <span class="fill">등가속도</span> 운동.</li>
+      </ul>
+      <p style="margin:8px 0 0">자유 낙하·수평으로 던진 물체는 <b>연직 방향 가속도(g)가 같아</b> 같은 높이에서 동시에 출발하면 <b>동시에 바닥에 도달</b>한다.</p>
+    </div>
+  </div>
+  <div class="tip"><b>운동 방향으로의 힘은 운동 방향만 바꾼다 — 속력은 바꾸지 않는다.</b> 수평으로 던진 물체에서 수평 속력이 일정한 이유! (필기 강조 ✗표시 부분: “운동 방향이 수직으로 작용하는 힘은 속력을 바꾸지 않는다.”)</div>
+
+  <h4>등가속도 운동 방정식 (필기 정리)</h4>
+  <div class="formula">
+    a = (v₂ − v₁)/t &nbsp;→&nbsp; ① <span class="v">v₂ = v₁ + at</span><br>
+    ② <span class="v">s = v₁t + ½at²</span> &nbsp;<small>(v-t 그래프 넓이 = 이동 거리)</small><br>
+    ③ <span class="v">2as = v₂² − v₁²</span> &nbsp;<small>(감소한 위치E = 증가한 운동E: mgh=½mv₂²−½mv₁²)</small>
+  </div>
+  <div class="note"><b>자유 낙하일 때</b> (a→g, v₁=0): &nbsp; <code>v = gt</code> &nbsp; <code>h = ½gt²</code> &nbsp; <code>2gh = v²</code></div>
+
+  <div class="ex">
+    <div class="ex-h">📐 예제 1 — 1 km 높이에서 사람과 공 (수평으로 던진 물체)</div>
+    <div class="ex-b">
+      <p><b>조건</b>: 높이 1000 m, 공을 5 m/s로 수평으로 던짐, 수평 거리 50 m, g = 9.8 m/s²</p>
+      <div class="step">① <b>사람과 공이 만나는 시간</b> = 수평 방향 거리 ÷ 수평 속력 = 50 ÷ 5 = <b>10초</b></div>
+      <div class="step">② <b>이때 공의 (연직) 속력</b> &nbsp; v = gt = 9.8 × 10 = <b>98 m/s</b></div>
+      <div class="step">③ <b>공이 떨어진 높이</b> &nbsp; h = ½gt² = ½ × 9.8 × 10² = <b>490 m</b><br>
+        지면으로부터의 높이 = 1000 − 490 = <span class="ans">510 m</span></div>
+    </div>
+  </div>
+
+  <div class="viz">
+    <h5>🪂 자유 낙하 시뮬레이터 <span class="tag">수치 조정 · 단계별</span></h5>
+    <div class="ctrl">
+      <label>낙하 시간 t <input type="range" id="ff-t" min="0" max="10" step="0.1" value="2"><span><span class="val" id="ff-tv">2.0</span> 초</span></label>
+      <label>중력가속도 g <input type="range" id="ff-g" min="1" max="20" step="0.1" value="9.8"><span><span class="val" id="ff-gv">9.8</span> m/s²</span></label>
+    </div>
+    <div class="vizflex">
+      <div style="flex:0 0 200px;min-width:180px">
+        <svg viewBox="0 0 200 280" aria-label="자유낙하 트랙">
+          <rect x="20" y="20" width="40" height="240" fill="#eef3f8" stroke="#cdd6e0"/>
+          <line x1="20" y1="20" x2="60" y2="20" stroke="#888" stroke-dasharray="3 3"/>
+          <text x="66" y="24" font-size="10" fill="#888">0 m</text>
+          <text x="66" y="258" font-size="10" fill="#888" id="ff-maxlbl">500 m</text>
+          <circle id="ff-ball" cx="40" cy="20" r="11" fill="#1565c0"/>
+          <line id="ff-vec" x1="40" y1="31" x2="40" y2="55" stroke="#e74c3c" stroke-width="3" marker-end="url(#ffar)"/>
+          <defs><marker id="ffar" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><polygon points="0,0 8,0 4,8" fill="#e74c3c"/></marker></defs>
+        </svg>
+        <div class="btnrow"><button class="btn" id="ff-play">▶ 낙하 재생</button></div>
+      </div>
+      <div>
+        <div class="readout">
+          <div class="r">속도 v = g·t<br><b id="ff-v">19.6</b> m/s</div>
+          <div class="r">낙하 거리 h = ½g·t²<br><b id="ff-h">19.6</b> m</div>
+        </div>
+        <div class="btnrow"><button class="btn alt" id="ff-step">단계별 풀이 보기 ▶</button></div>
+        <div class="stepbox" data-s="1">① 자유 낙하는 처음 속도 v₁=0, 가속도 a=g인 <b>등가속도 운동</b>.</div>
+        <div class="stepbox" data-s="2">② 1초마다 속도가 g(=<span id="ff-s-g">9.8</span>)m/s씩 증가 → <b>v = g·t = <span id="ff-s-v">19.6</span> m/s</b></div>
+        <div class="stepbox" data-s="3">③ 이동 거리는 v–t 그래프의 넓이(삼각형) → <b>h = ½g·t² = <span id="ff-s-h">19.6</span> m</b></div>
+        <div class="stepbox" data-s="4">④ 속도와 거리의 관계: <b>2gh = v²</b> 도 성립 (시간 없이 풀 때 사용)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viz">
+    <h5>🎯 수평으로 던진 물체 <span class="tag">수치 조정</span></h5>
+    <div class="ctrl">
+      <label>수평 속력 v₀ <input type="range" id="pj-v" min="1" max="25" step="1" value="10"><span><span class="val" id="pj-vv">10</span> m/s</span></label>
+      <label>처음 높이 h <input type="range" id="pj-h" min="5" max="200" step="5" value="80"><span><span class="val" id="pj-hv">80</span> m</span></label>
+    </div>
+    <svg viewBox="0 0 440 240" aria-label="수평 던지기 궤적" style="background:#f0f6fd;border-radius:8px">
+      <!-- 고정 높이 축 (0~200 m) -->
+      <line x1="40" y1="14" x2="40" y2="210" stroke="#888"/>
+      <line x1="40" y1="210" x2="425" y2="210" stroke="#888"/>
+      <g stroke="#dde6f0"><line x1="40" y1="67.5" x2="425" y2="67.5"/><line x1="40" y1="115" x2="425" y2="115"/><line x1="40" y1="162.5" x2="425" y2="162.5"/></g>
+      <g font-size="9" fill="#9aa6b2" text-anchor="end">
+        <text x="36" y="24">200</text><text x="36" y="71">150</text><text x="36" y="118">100</text><text x="36" y="166">50</text><text x="36" y="213">0</text>
+      </g>
+      <text x="12" y="12" font-size="10" fill="#888">높이(m)</text>
+      <text x="392" y="224" font-size="10" fill="#888">수평거리(m)</text>
+      <!-- 출발 높이 표시선 (높이 조절 시 위아래로 이동) -->
+      <line id="pj-hline" x1="40" y1="134" x2="120" y2="134" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text id="pj-hlbl" x="44" y="128" font-size="10" font-weight="700" fill="#c0392b">h = 80 m</text>
+      <path id="pj-path" d="" fill="none" stroke="#1565c0" stroke-width="3"/>
+      <circle id="pj-ball" cx="40" cy="20" r="8" fill="#e74c3c"/>
+      <line id="pj-vh" x1="40" y1="20" x2="70" y2="20" stroke="#27ae60" stroke-width="2.5" marker-end="url(#pjg)"/>
+      <line id="pj-vv2" x1="40" y1="20" x2="40" y2="40" stroke="#c0392b" stroke-width="2.5" marker-end="url(#pjr)"/>
+      <defs>
+        <marker id="pjg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#27ae60"/></marker>
+        <marker id="pjr" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><polygon points="0,0 8,0 4,8" fill="#c0392b"/></marker>
+      </defs>
+    </svg>
+    <div class="readout">
+      <div class="r">낙하 시간 t = √(2h/g)<br><b id="pj-t">4.04</b> 초</div>
+      <div class="r">수평 도달거리 R = v₀·t<br><b id="pj-r">40.4</b> m</div>
+      <div class="r">바닥 도달 속력<br><b id="pj-vf">40.8</b> m/s</div>
+    </div>
+    <div class="btnrow"><button class="btn" id="pj-play">▶ 던지기 재생</button></div>
+    <div class="note" style="margin-bottom:0"><span style="color:#27ae60;font-weight:700">초록 화살표(수평)</span>는 일정(등속), <span style="color:#c0392b;font-weight:700">빨강 화살표(연직)</span>는 점점 길어짐(등가속도). v₀를 바꿔도 <b>낙하 시간 t는 그대로</b> — 높이만 영향을 준다는 것을 확인해 보세요!</div>
+  </div>
+
+  <h3>4. 중력에 의한 지구 주위에서의 운동</h3>
+  <ul>
+    <li><b>수평으로 속력을 달리하여 던진 물체</b>: 같은 높이에서 <b>속력이 빠를수록 더 멀리</b> 나아간다. <small>(도달 거리 A&lt;B&lt;C, 그러나 같은 높이 → 도달 시간은 A=B=C)</small></li>
+    <li><b>뉴턴의 사고 실험</b>: 특정 속력으로 던지면 지구 중심 방향으로 계속 떨어지지만, <b>지구가 둥글어</b> 지면에 닿지 않고 계속 지구 주위를 <b>원운동</b>한다.</li>
+  </ul>
+  <h4>원운동</h4>
+  <ul>
+    <li>물체가 원 궤도를 도는 운동. 원의 <b>중심 방향으로 끌어당기는 힘</b>이 필요하다.</li>
+    <li>운동 방향이 계속 변하므로 <span class="fill">가속도</span> 운동이다.</li>
+    <li>달·인공위성이 지구 주위를 원운동하는 까닭 = 지구 중심 방향으로 끌어당기는 <span class="fill">중력</span> 때문.</li>
+  </ul>
+  <div class="note"><b>자유 낙하 · 수평으로 던진 물체 · 지구 주위 공전(원운동)</b>은 모두 <b>중력에 의한 ‘지구 중심 방향의 가속도 운동’</b>으로 설명할 수 있다. (단원 핵심 통합 문장)</div>
+</section>
+
+<!-- ===================== 역학 ② 운동과 충돌 ===================== -->
+<section class="phys anchor" id="s4">
+  <div class="sec-head h-phys"><div class="num">②</div><h2>운동과 충돌</h2><span class="pg">교과서 118~123쪽</span></div>
+
+  <h3>1. 관성</h3>
+  <ul>
+    <li><b>관성</b>: 물체가 현재의 운동 상태를 유지하려는 성질. <b>질량이 클수록 관성이 크다</b> (질량에 비례).</li>
+    <li><span class="fill">관성 법칙</span>: 알짜힘이 0이면 정지한 물체는 계속 정지, 운동하던 물체는 등속 직선 운동.</li>
+    <li><b>자동차 안전띠</b>: 속력이 갑자기 느려질 때 탑승자 몸이 <span class="fill">관성</span> 때문에 앞으로 쏠리는 것을 막아 줌. → 흔들이가 관성으로 앞쪽 이동, 잠금쇠가 톱니바퀴를 멈춰 안전띠가 쉽게 풀리지 않는다.</li>
+  </ul>
+  <div class="mem"><b>엘리베이터 저울 예제</b> — 위로 가속(출발)/아래로 가속(하강 시작) 시 저울값(겉보기 무게)이 달라진다. 가속도 방향에 따라 체중계 눈금이 ↑/↓.</div>
+
+  <h3>2. 운동량과 충격량</h3>
+  <div class="grid2">
+    <div class="card"><h5>운동량 (p)</h5>
+      운동하는 물체의 <b>질량 × 속도</b>. 단위 <span class="fill">kg·m/s</span>.
+      <div class="formula" style="font-size:1rem;margin:10px 0 6px">운동량 p = <span class="v">m × v</span></div>
+      <ul style="margin:6px 0 0">
+        <li><b>크기</b>: 질량이 <span class="fill">클</span>수록, 속도가 <span class="fill">빠를</span>수록 크다.</li>
+        <li><b>방향</b>: 속도의 방향과 같다.</li>
+      </ul>
+    </div>
+    <div class="card"><h5>충격량 (I)</h5>
+      물체가 받는 충격의 정도. <b>힘 × 시간</b>. 단위 <b>N·s</b> (= kg·m/s).
+      <div class="formula" style="font-size:1rem;margin:10px 0 6px">충격량 I = <span class="v">F·t = Δp</span> <small>(운동량의 변화량)</small></div>
+      <ul style="margin:6px 0 0">
+        <li><b>크기</b>: 작용한 힘이 클수록, 힘이 작용한 <span class="fill">시간</span>이 길수록 크다.</li>
+        <li><b>방향</b>: 힘의 방향과 같다.</li>
+        <li>힘–시간 그래프 <b>아랫부분 넓이 = <span class="fill">충격량</span></b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>(3) 운동량과 충격량의 관계</h4>
+  <div class="formula"><span class="v">충격량 = 운동량의 변화량 = 나중 운동량 − 처음 운동량</span><br>F·t = Δp = mv₂ − mv₁</div>
+
+  <div class="viz">
+    <h5>🧮 운동량·충격량 계산기 <span class="tag">값을 바꿔 보세요</span></h5>
+    <div class="ctrl">
+      <label>질량 m (kg)<input type="number" id="im-m" value="2" min="0.1" step="0.1"></label>
+      <label>처음 속도 v₁ (m/s)<input type="number" id="im-v1" value="10" step="1"></label>
+      <label>나중 속도 v₂ (m/s)<input type="number" id="im-v2" value="-5" step="1"></label>
+      <label>충돌 시간 t (s)<input type="number" id="im-t" value="0.1" min="0.001" step="0.01"></label>
+    </div>
+    <div class="readout">
+      <div class="r">처음 운동량 p₁=mv₁<br><b id="im-p1">20</b> kg·m/s</div>
+      <div class="r">나중 운동량 p₂=mv₂<br><b id="im-p2">-10</b> kg·m/s</div>
+      <div class="r">충격량 I=Δp=p₂−p₁<br><b id="im-I">-30</b> N·s</div>
+      <div class="r">평균 힘 F=I/t<br><b id="im-F">-300</b> N</div>
+    </div>
+    <div class="note" style="margin-bottom:0">예제3 검증: m=2, v₁=10, v₂=−5(반대 방향), 이면 충격량 크기 <b>30 N·s</b>가 나옵니다. v₂의 <b>부호(방향)</b>를 반대로 넣는 것이 핵심!</div>
+  </div>
+
+  <div class="viz">
+    <h5>🛡️ 충격 완화 원리 — 시간 ↑ → 힘 ↓ <span class="tag">에어백·매트의 원리</span></h5>
+    <div class="ctrl">
+      <label>충돌 시간 t <input type="range" id="cu-t" min="0.02" max="2" step="0.02" value="0.1"><span><span class="val" id="cu-tv">0.10</span> 초</span></label>
+      <small>(충격량 I = 30 N·s 고정)</small>
+    </div>
+    <svg viewBox="0 0 440 150" aria-label="충격 완화 막대">
+      <text x="10" y="20" font-size="12" font-weight="700" fill="#c62828">물체가 받는 힘 F = I / t</text>
+      <rect x="10" y="40" width="420" height="34" fill="#f0e0e0" rx="6"/>
+      <rect id="cu-bar" x="10" y="40" width="200" height="34" fill="#c62828" rx="6"/>
+      <text id="cu-flbl" x="220" y="62" font-size="14" font-weight="800" fill="#fff">300 N</text>
+      <text x="10" y="110" font-size="12" fill="#333">충돌 시간을 <tspan font-weight="700">길게</tspan> 할수록(매트·에어백) 막대가 짧아짐 → 받는 힘이 작아져 안전!</text>
+      <text x="10" y="132" font-size="11" fill="#888">짧은 시간 = 큰 힘(딱딱한 바닥) · 긴 시간 = 작은 힘(푹신한 보호장치)</text>
+    </svg>
+  </div>
+  <div class="grid2">
+    <div class="card"><h5>힘이 일정할 때</h5>F–t 그래프가 <b>직사각형</b> → 넓이(=F×t)가 충격량.</div>
+    <div class="card"><h5>힘이 일정하지 않을 때</h5>그래프가 <b>곡선/사다리꼴</b> → 곡선 아래 전체 넓이가 충격량. <small>(힘은 평균 힘 또는 최대 힘을 뜻함)</small></div>
+  </div>
+
+  <h3>3. 충돌과 안전장치</h3>
+  <ul>
+    <li><b>충격 완화 원리</b>: 충격량이 같을 때 힘이 작용한 <b>시간이 <span class="fill">길</span>수록</b> 물체가 받는 <b>힘의 크기는 작아진다</b> (F = Δp/t).</li>
+    <li><b>적용 사례</b>: 공기 충전 포장재, 자동차 에어백, 높이뛰기 매트, 상품 포장용 스타이로폼.</li>
+    <li><b>교통수단</b>: 안전띠·헬멧 착용 + 제한 속도 준수 + 안전거리 확보.</li>
+    <li><b>스포츠</b>: 선수는 충격 줄이는 보호장비, 경기장에는 푹신한 안전장치 설치.</li>
+  </ul>
+  <div class="tip"><b>충격 완화 = 같은 충격량을 더 긴 시간에 받기 → 힘 감소.</b> “시간↑ → 힘↓”를 그래프/사례로 묻는 문제 단골 출제.</div>
+
+  <h4>충돌 예제 모음 (필기 복원)</h4>
+  <div class="ex">
+    <div class="ex-h">📐 예제 (운동E·운동량 비교) — 벽에 충돌 시 어느 쪽이 더 깊이 파고들까?</div>
+    <div class="ex-b">
+      <p><b>승용차</b> 500 kg, 20 m/s &nbsp;|&nbsp; <b>트럭</b> 2000 kg, 10 m/s</p>
+      <div class="step"><b>운동 에너지</b> (½mv²)<br>
+        승용차 = ½ × 500 × 20² = <b>100000 J</b> &nbsp; / &nbsp; 트럭 = ½ × 2000 × 10² = <b>100000 J</b> → 같음</div>
+      <div class="step"><b>운동량</b> (mv)<br>
+        승용차 = 500 × 20 = <b>10000 kg·m/s</b> &nbsp; / &nbsp; 트럭 = 2000 × 10 = <span class="ans">20000 kg·m/s (트럭이 더 큼)</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="ex" style="margin:0">
+      <div class="ex-h">예제 1 — 충돌 후 속도 (A→B)</div>
+      <div class="ex-b" style="font-size:.92rem">
+        A(2 kg, 10 m/s) → B(5 kg, 5 m/s), 충돌 후 B는 7 m/s
+        <div class="step">A가 받은 충격량 = B가 받은 충격량 (크기)<br>
+          |Δp_A| = |2×V − 2×10| = |Δp_B| = |5×7 − 5×5|<br>
+          |20 − 2V| = 10 &nbsp;→&nbsp; <span class="ans">V = 5 m/s</span></div>
+      </div>
+    </div>
+    <div class="ex" style="margin:0">
+      <div class="ex-h">예제 2 — 충돌 후 속도 (다른 값)</div>
+      <div class="ex-b" style="font-size:.92rem">
+        A(2 kg, 10 m/s) → B(5 kg), 충돌 후 B 10 m/s
+        <div class="step">|20 − 2V| = |25×… − 50|<br>
+          −5 kg·m/s = 2 kg·V &nbsp;→&nbsp; <span class="ans">V = −5/2 m/s (= −2.5 m/s)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h">📐 예제 3 — 벽에서 튕긴 공의 충격량 (방향 반대)</div>
+    <div class="ex-b">
+      <p>2 kg 공이 10 m/s로 벽에 부딪혀 5 m/s로 튕겨 나옴(반대 방향).</p>
+      <div class="step">충격량 = F·t = Δp = Δp₂ − Δp₁ = (2 × −5) − (2 × 10) = <b>−30 kg·m/s</b><br>
+        크기 = <span class="ans">30 N·s (반대 방향)</span></div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h">📐 예제 4 — F–t 사다리꼴 그래프 (정지한 5 kg 물체, 10초간 힘)</div>
+    <div class="ex-b">
+      <p>최대 힘 10 N, 구간: 0–2초(증가)·2–6초(일정)·6–10초(감소)인 사다리꼴.</p>
+      <div class="step">1) <b>충격량 = 넓이</b> = ①+②+③ = (½×10×2) + (10×4) + (½×10×4) = 10 + 40 + 20 = <span class="ans">70 N·s</span></div>
+      <div class="step">2) <b>10초 후 운동량</b> &nbsp; F·t = Δp = p₂ − p₁(=0) → <span class="ans">70 kg·m/s</span></div>
+      <div class="step">3) <b>10초 후 속력</b> &nbsp; 70 = 5 × V → <span class="ans">V = 14 m/s</span></div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h">📐 예제 5 — 자유 낙하 후 튕겨 오름 (역학적 + 충격량 종합)</div>
+    <div class="ex-b">
+      <p>2 kg 공: 높이 H=490 m에서 자유 낙하 → 바닥 충돌 → H=122.5 m까지 튕겨 오름. (충돌 직전 v₁, 충돌 직후 v₂)</p>
+      <div class="step">1) <b>충돌 직전 속도 v₁</b> &nbsp; mgh=½mv₁² → v₁=√(2gh)=√(2×9.8×490)= <span class="ans">98 m/s (아래)</span></div>
+      <div class="step">2) <b>충돌 직후 속도 v₂</b> &nbsp; v₂=√(2gh)=√(2×9.8×122.5)= <span class="ans">49 m/s (위)</span></div>
+      <div class="step">3) <b>공이 바닥에서 받은 충격량</b> &nbsp; F·t = Δp = mv₂ − mv₁ = 2×49 − 2×(−98) = 98 + 196 = <span class="ans">294 N·s (위 방향)</span>
+        <br><small>※ 방향이 반대이므로 v₁에 음(−) 부호를 붙여 계산하는 것이 핵심!</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 생명 ① ===================== -->
+<section class="life anchor" id="s5">
+  <div class="sec-head h-life"><div class="num">①</div><h2>생명 시스템과 화학 반응</h2><span class="pg">교과서 128~135쪽</span></div>
+
+  <h3>1. 생명 시스템의 기본 단위</h3>
+  <p><span class="fill">세포</span>: 생명 시스템의 기본 단위. 여러 세포소기관이 상호작용하여 생명 활동이 일어나는 하나의 시스템.</p>
+  <h4>생명 시스템의 구성 단계 (다세포 생물)</h4>
+  <div class="flow">
+    <span class="box">세포<br><small>구조적·기능적 기본 단위</small></span><span class="arr">→</span>
+    <span class="box">조직<br><small>모양·기능 비슷한 세포의 모임</small></span><span class="arr">→</span>
+    <span class="box">기관<br><small>여러 조직이 모여 고유 형태·기능</small></span><span class="arr">→</span>
+    <span class="box">개체<br><small>여러 기관이 모여 독립 생명체</small></span>
+  </div>
+  <div class="tip"><b>정의 주의!</b> ‘모양·기능이 비슷한 세포의 모임’ = <b>조직</b>, ‘여러 조직이 모여 고유 형태·기능’ = <b>기관</b>. 노트 빈칸의 순서가 헷갈리기 쉬우니 <b>정의로 구분</b>할 것. <br>· 식물: 세포 → 조직 → <b>조직계</b> → 기관 → 개체 &nbsp; · 동물: 세포 → 조직 → 기관 → <b>기관계</b> → 개체.</div>
+
+  <h4>세포의 구조와 기능</h4>
+  <table>
+    <thead><tr><th>세포소기관</th><th>기능</th><th>동물</th><th>식물</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">핵</td><td><b>DNA</b>가 있어 세포의 생명 활동 조절</td><td>○</td><td>○</td></tr>
+      <tr><td class="lab">라이보솜</td><td><span class="fill">단백질</span> 합성</td><td>○</td><td>○</td></tr>
+      <tr><td class="lab">소포체</td><td>합성된 단백질을 골지체나 다른 부위로 <b>운반</b></td><td>○</td><td>○</td></tr>
+      <tr><td class="lab">골지체</td><td>소포체에서 전달된 단백질을 세포 밖으로 <b>분비</b></td><td>○</td><td>○</td></tr>
+      <tr><td class="lab">마이토콘드리아</td><td><b>세포 호흡</b>으로 생명 활동에 필요한 에너지 생산</td><td>○</td><td>○</td></tr>
+      <tr><td class="lab">엽록체</td><td><b>광합성</b>으로 포도당 합성</td><td>✕</td><td>○</td></tr>
+      <tr><td class="lab">액포</td><td>물·색소·노폐물 등 저장</td><td>작음</td><td>발달</td></tr>
+      <tr><td class="lab">세포막</td><td>세포 안팎으로의 <b>물질 출입 조절</b></td><td>○</td><td>○</td></tr>
+      <tr><td class="lab">세포벽</td><td>세포 <b>보호</b> 및 형태 유지</td><td>✕</td><td>○</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>식물 세포에만</b> 있는 것: 엽록체·세포벽(+ 큰 액포). <b>동물·식물 공통</b>: 핵·라이보솜·소포체·골지체·마이토콘드리아·세포막.</div>
+
+  <div class="viz">
+    <h5>🔬 동물 세포 vs 식물 세포 <span class="tag">소기관 클릭 → 설명</span></h5>
+    <div class="vizflex">
+      <div>
+        <p style="text-align:center;font-weight:700;color:var(--life);margin:0 0 4px">동물 세포</p>
+        <svg viewBox="0 0 260 240" id="cell-animal" aria-label="동물 세포">
+          <ellipse cx="130" cy="120" rx="120" ry="110" fill="#f9eef5" stroke="#b34fd0" stroke-width="3" class="hot" data-o="세포막"/>
+          <ellipse cx="120" cy="110" rx="42" ry="38" fill="#9b59b6" class="hot" data-o="핵"/>
+          <ellipse cx="120" cy="110" rx="14" ry="12" fill="#6c3483"/>
+          <ellipse cx="190" cy="80" rx="26" ry="14" fill="#e74c3c" transform="rotate(-20 190 80)" class="hot" data-o="마이토콘드리아"/>
+          <path d="M60 150 q25 -10 50 0 q-25 14 -50 0" fill="#3498db" class="hot" data-o="소포체"/>
+          <g class="hot" data-o="골지체"><path d="M150 170 q30 -6 55 0" stroke="#e67e22" stroke-width="5" fill="none"/><path d="M152 180 q30 -6 51 0" stroke="#e67e22" stroke-width="5" fill="none"/><path d="M154 190 q30 -6 47 0" stroke="#e67e22" stroke-width="5" fill="none"/></g>
+          <g class="hot" data-o="라이보솜"><circle cx="80" cy="95" r="4" fill="#34495e"/><circle cx="95" cy="80" r="4" fill="#34495e"/><circle cx="70" cy="130" r="4" fill="#34495e"/><circle cx="165" cy="130" r="4" fill="#34495e"/></g>
+          <circle cx="70" cy="180" r="13" fill="#16a085" class="hot" data-o="액포"/>
+        </svg>
+      </div>
+      <div>
+        <p style="text-align:center;font-weight:700;color:var(--earth);margin:0 0 4px">식물 세포</p>
+        <svg viewBox="0 0 260 240" id="cell-plant" aria-label="식물 세포">
+          <rect x="10" y="14" width="240" height="212" rx="14" fill="#3fa176" class="hot" data-o="세포벽"/>
+          <rect x="22" y="26" width="216" height="188" rx="9" fill="#eef9f0" stroke="#2e7d5b" stroke-width="2" class="hot" data-o="세포막"/>
+          <rect x="95" y="80" width="120" height="100" rx="14" fill="#aed6c0" class="hot" data-o="액포"/>
+          <text x="155" y="135" font-size="10" text-anchor="middle" fill="#1e6e4a">액포(큼)</text>
+          <ellipse cx="70" cy="80" rx="34" ry="30" fill="#9b59b6" class="hot" data-o="핵"/>
+          <ellipse cx="70" cy="80" rx="11" ry="10" fill="#6c3483"/>
+          <ellipse cx="70" cy="160" rx="22" ry="12" fill="#27ae60" transform="rotate(20 70 160)" class="hot" data-o="엽록체"/>
+          <ellipse cx="110" cy="195" rx="22" ry="11" fill="#27ae60" transform="rotate(-10 110 195)" class="hot" data-o="엽록체"/>
+          <ellipse cx="150" cy="55" rx="20" ry="11" fill="#e74c3c" transform="rotate(-15 150 55)" class="hot" data-o="마이토콘드리아"/>
+          <path d="M100 118 q24 -10 48 0 q-24 13 -48 0" fill="#3498db" class="hot" data-o="소포체"/>
+          <g class="hot" data-o="골지체"><path d="M186 46 q24 -5 44 0" stroke="#e67e22" stroke-width="4" fill="none"/><path d="M188 54 q24 -5 40 0" stroke="#e67e22" stroke-width="4" fill="none"/><path d="M190 62 q24 -5 36 0" stroke="#e67e22" stroke-width="4" fill="none"/></g>
+          <g class="hot" data-o="라이보솜"><circle cx="50" cy="135" r="4" fill="#34495e"/><circle cx="40" cy="118" r="4" fill="#34495e"/><circle cx="118" cy="72" r="4" fill="#34495e"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="organelle-info" id="organelle-info"><b>소기관을 클릭</b>하면 기능 설명이 여기에 나타납니다. <span class="small">(빨강=마이토콘드리아, 보라=핵, 초록=엽록체/세포벽, 주황=골지체, 파랑=소포체)</span></div>
+    <div class="legendrow">
+      <span><i style="background:#9b59b6"></i>핵</span><span><i style="background:#e74c3c"></i>마이토콘드리아</span>
+      <span><i style="background:#3498db"></i>소포체</span><span><i style="background:#e67e22"></i>골지체</span>
+      <span><i style="background:#34495e"></i>라이보솜</span><span><i style="background:#27ae60"></i>엽록체</span>
+      <span><i style="background:#3fa176"></i>세포벽</span><span><i style="background:#16a085"></i>액포</span>
+    </div>
+  </div>
+
+  <h3>2. 세포막을 통한 물질 출입</h3>
+  <h4>(1) 세포막의 구조</h4>
+  <p>주성분은 <b>인지질 + 단백질</b>. 인지질 2중층에 단백질이 파묻혀 있거나 관통하는 구조.</p>
+  <table>
+    <thead><tr><th>성분</th><th>특징</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">인지질</td><td><b>친수성 부분 + 소수성 부분</b>으로 구성. 소수성 부분끼리 마주 보며 배열 → <b>인지질 2중층</b>.</td></tr>
+      <tr><td class="lab">단백질</td><td>2중층을 관통하는 단백질 중에는 <b>물질 이동에 관여</b>하는 것이 있다.</td></tr>
+    </tbody>
+  </table>
+  <p>(2) 세포막의 <span class="fill">선택적 투과성</span>: 물질의 종류에 따라 세포막을 투과하는 정도가 달라지는 특성.</p>
+
+  <div class="viz">
+    <h5>🧫 세포막(인지질 2중층) 구조 <span class="tag">분자 이동 애니메이션</span></h5>
+    <svg viewBox="0 0 460 220" aria-label="세포막 구조" id="membrane">
+      <text x="10" y="20" font-size="12" font-weight="700" fill="#8e24aa">세포 밖 (친수성·물 많음)</text>
+      <text x="10" y="210" font-size="12" font-weight="700" fill="#8e24aa">세포 안</text>
+      <!-- bilayer: heads top row -->
+      <g id="heads-top"></g>
+      <g id="heads-bot"></g>
+      <g id="tails"></g>
+      <!-- channel protein -->
+      <rect x="210" y="60" width="40" height="100" rx="10" fill="#3498db" opacity=".85"/>
+      <rect x="222" y="60" width="16" height="100" fill="#eaf3fb"/>
+      <text x="230" y="180" font-size="10" text-anchor="middle" fill="#1c5a85">막단백질</text>
+      <!-- embedded protein -->
+      <ellipse cx="360" cy="110" rx="22" ry="40" fill="#27ae60" opacity=".8"/>
+      <!-- gas molecule diffusing through bilayer directly -->
+      <circle id="gas1" cx="90" cy="30" r="8" fill="#e74c3c"><animate attributeName="cy" values="30;110;190" dur="3s" repeatCount="indefinite"/></circle>
+      <text x="90" y="22" font-size="9" text-anchor="middle" fill="#c0392b">O₂·CO₂</text>
+      <!-- ion via protein -->
+      <circle id="ion1" cx="230" cy="30" r="8" fill="#f39c12"><animate attributeName="cy" values="30;110;190" dur="3.6s" repeatCount="indefinite"/></circle>
+      <text x="230" y="22" font-size="9" text-anchor="middle" fill="#b9770e">포도당·이온</text>
+    </svg>
+    <div class="grid2">
+      <div class="card" style="padding:10px"><h5 style="margin:0 0 4px">기체 분자 (O₂·CO₂)</h5><span style="font-size:.85rem">작고 막에 잘 녹아 <b>인지질 2중층을 직접 통과</b>하여 확산</span></div>
+      <div class="card" style="padding:10px"><h5 style="margin:0 0 4px">이온·포도당</h5><span style="font-size:.85rem">크거나 전하를 띠어 <b>막단백질 통로</b>를 통해 확산</span></div>
+    </div>
+    <div class="legendrow"><span><i style="background:#f1c40f;border-radius:50%"></i>인지질 머리(친수성)</span><span><i style="background:#999"></i>인지질 꼬리(소수성)</span><span><i style="background:#3498db"></i>막단백질</span></div>
+  </div>
+
+  <h4>(3) 확산</h4>
+  <p><span class="fill">확산</span>: 물질을 이루는 분자가 무작위로 움직여 <b>농도가 높은 쪽 → 낮은 쪽</b>으로 이동하는 현상.</p>
+  <div class="grid2">
+    <div class="card"><h5>인지질 2중층을 통한 확산</h5>산소·이산화 탄소 같은 <b>기체 분자</b>는 인지질 2중층을 <b>직접 통과</b>하여 확산.</div>
+    <div class="card"><h5>단백질을 통한 확산</h5>나트륨 이온·포도당 같은 물질은 <b>막단백질</b>을 통해 이동.</div>
+  </div>
+
+  <h4>삼투</h4>
+  <p><span class="fill">삼투</span>: 세포막을 경계로 용액의 <b>농도가 낮은 쪽 → 높은 쪽으로 물</b>이 이동하는 현상.</p>
+  <table>
+    <thead><tr><th>구분</th><th>농도가 같은 용액 (등장액)</th><th>농도가 높은 용액 (고장액)</th><th>농도가 낮은 용액 (저장액)</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">물 이동</td><td>드나드는 양 같음</td><td>물이 세포 <b>밖으로</b></td><td>물이 세포 <b>안으로</b></td></tr>
+      <tr><td class="lab">동물 세포<br>(적혈구)</td><td>부피 변화 거의 없음</td><td>세포질 부피 <b>감소</b> (쭈그러듦)</td><td>부피 <b>증가</b> (터질 수 있음)</td></tr>
+      <tr><td class="lab">식물 세포</td><td>변화 거의 없음</td><td>부피 감소 (원형질 분리)</td><td>부피 증가 (팽압, 세포벽이 보호)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="viz">
+    <h5>💦 삼투 시뮬레이터 — 적혈구 <span class="tag">바깥 용액 농도 조절</span></h5>
+    <div class="ctrl">
+      <label>바깥 용액 농도 <input type="range" id="os-c" min="0" max="100" step="1" value="50"><span><span class="val" id="os-cv">같음(등장)</span></span></label>
+    </div>
+    <svg viewBox="0 0 300 180" aria-label="삼투 적혈구">
+      <rect x="10" y="10" width="280" height="160" rx="12" fill="#dbeefb" stroke="#9cc7e8"/>
+      <text x="150" y="28" font-size="11" text-anchor="middle" fill="#1c5a85" id="os-soln">등장액 (농도 같음)</text>
+      <ellipse id="os-cell" cx="150" cy="100" rx="52" ry="34" fill="#e74c3c" stroke="#a82c1c" stroke-width="2"/>
+      <!-- water arrows -->
+      <g id="os-arrows"></g>
+      <text x="150" y="160" font-size="11" text-anchor="middle" id="os-desc" fill="#333">물 출입 균형 → 부피 변화 거의 없음</text>
+    </svg>
+    <div class="note" style="margin-bottom:0">삼투에서 <b>물은 농도 낮은 쪽 → 높은 쪽</b>으로 이동. 바깥이 <b>고장액</b>이면 세포에서 물이 빠져 쭈그러들고, <b>저장액</b>이면 물이 들어와 부푼다(동물세포는 터질 수도).</div>
+  </div>
+
+  <h3>3. 물질대사와 효소</h3>
+  <ul>
+    <li><span class="fill">물질대사</span>: 생명 활동을 유지하기 위해 생명체에서 일어나는 <b>모든 화학 반응</b>. 효소가 관여하며, 일어날 때 <b>반드시 에너지 출입</b>이 함께 일어난다.</li>
+    <li><b>동화작용</b>(합성, 에너지 흡수) ↔ <b>이화작용</b>(분해, 에너지 방출)으로 구분.</li>
+  </ul>
+  <h4>(2) 효소의 기능 — 활성화에너지</h4>
+  <ul>
+    <li><span class="fill">활성화에너지</span>: 화학 반응을 일으키는 데 필요한 <b>최소한의 에너지</b>. 클수록 반응이 어렵고, 작을수록 반응이 쉽게 일어난다.</li>
+    <li>효소는 활성화에너지를 <span class="fill">낮춰</span> 화학 반응이 빠르게 일어나게 한다 → 물질대사가 원활히 진행되어 생명 시스템 유지.</li>
+  </ul>
+  <div class="formula" style="background:#2a1633">활성화에너지 ↓ &nbsp;⇒&nbsp; <span class="v">반응 속도 ↑</span> &nbsp;(효소 = 생체 촉매)</div>
+
+  <div class="viz">
+    <h5>⚗️ 효소와 활성화에너지 <span class="tag">효소 ON/OFF</span></h5>
+    <svg viewBox="0 0 460 240" aria-label="활성화에너지 그래프">
+      <line x1="50" y1="20" x2="50" y2="210" stroke="#333"/>
+      <line x1="50" y1="210" x2="440" y2="210" stroke="#333"/>
+      <text x="14" y="120" font-size="11" fill="#555" transform="rotate(-90 14 120)">에너지</text>
+      <text x="380" y="228" font-size="11" fill="#555">반응의 진행 →</text>
+      <!-- without enzyme (red, high peak) -->
+      <path id="enz-no" d="M70 150 C150 150 170 40 230 40 C290 40 310 175 420 175" fill="none" stroke="#c0392b" stroke-width="3"/>
+      <!-- with enzyme (green, low peak) -->
+      <path id="enz-yes" d="M70 150 C150 150 180 95 230 95 C280 95 310 175 420 175" fill="none" stroke="#27ae60" stroke-width="3" stroke-dasharray="6 4"/>
+      <!-- markers -->
+      <line x1="70" y1="150" x2="44" y2="150" stroke="#888" stroke-dasharray="3 3"/><text x="40" y="153" font-size="9" text-anchor="end" fill="#555">반응물</text>
+      <line x1="420" y1="175" x2="446" y2="175" stroke="#888" stroke-dasharray="3 3"/><text x="450" y="178" font-size="9" fill="#555">생성물</text>
+      <!-- activation energy brackets -->
+      <line id="ae-no" x1="230" y1="150" x2="230" y2="40" stroke="#c0392b" stroke-width="1.5" marker-end="url(#aeR)"/>
+      <line id="ae-yes" x1="245" y1="150" x2="245" y2="95" stroke="#27ae60" stroke-width="1.5" marker-end="url(#aeG)"/>
+      <text x="215" y="80" font-size="10" text-anchor="end" fill="#c0392b">효소 X</text>
+      <text x="255" y="125" font-size="10" fill="#27ae60">효소 O</text>
+      <defs>
+        <marker id="aeR" markerWidth="8" markerHeight="8" refX="4" refY="1" orient="auto"><polygon points="0,8 8,8 4,0" fill="#c0392b"/></marker>
+        <marker id="aeG" markerWidth="8" markerHeight="8" refX="4" refY="1" orient="auto"><polygon points="0,8 8,8 4,0" fill="#27ae60"/></marker>
+      </defs>
+    </svg>
+    <div class="btnrow"><button class="btn p" id="enz-toggle">효소 효과 보기 ✓</button></div>
+    <div class="note" style="margin-bottom:0">효소가 있으면 <b>활성화에너지(넘어야 할 언덕)가 낮아져</b> 같은 반응이 훨씬 빠르게 일어난다. 반응물·생성물의 에너지(시작·끝 높이)는 <b>변하지 않는다</b> — 효소는 길만 쉽게 만들 뿐!</div>
+  </div>
+  <h4>(3) 효소의 특성</h4>
+  <ul>
+    <li>입체 구조에 맞는 <b>특정 <span class="fill">반응물</span>(기질)</b>과만 <b>일시적으로 결합</b>하여 작용 (기질 특이성).</li>
+    <li>반응 과정에서 변하지 않아 <span class="fill">재사용</span>이 가능 → 적은 양으로도 효율적으로 작용 (촉매 작용 반복).</li>
+  </ul>
+  <div class="flow">
+    <span class="box">효소가 맞는<br>반응물과만 결합</span><span class="arr">→</span>
+    <span class="box">활성화E 낮춰<br>반응 빠르게</span><span class="arr">→</span>
+    <span class="box">반응 끝나면<br>생성물과 분리</span><span class="arr">↺</span>
+    <span class="box">재사용</span>
+  </div>
+  <div class="mem"><b>과산화 수소 분해 예</b> (필기): 2H₂O₂ <span style="color:var(--life)">→(촉매: 카탈레이스/감자즙·MnO₂)→</span> 2H₂O + O₂ + 열 &nbsp; <b>(발열 반응, 반응 속도 빠름)</b></div>
+  <ul>
+    <li><b>(4) 관여하는 생명 현상</b>: 영양소 소화, 식물잎 광합성(포도당 합성), 성장에 필요한 단백질 합성 등 모든 화학 반응.</li>
+  </ul>
+  <h4>(5) 효소의 활용</h4>
+  <table>
+    <thead><tr><th>분야</th><th>활용 예</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">생활용품</td><td>치약, 세안제, 세탁 세제</td></tr>
+      <tr><td class="lab">의약품</td><td>소화제, 혈전 용해제 / 의료 기기(요검사지, 혈당 측정기)</td></tr>
+      <tr><td class="lab">식품</td><td>발효 식품(김치·고추장·된장·요구르트·치즈·빵), 과즙 음료수, 식혜</td></tr>
+      <tr><td class="lab">기타</td><td>섬유 가공, 하천 정화</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== 생명 ② 정보의 흐름 ===================== -->
+<section class="life anchor" id="s6">
+  <div class="sec-head h-life"><div class="num">②</div><h2>생명 시스템에서 정보의 흐름</h2><span class="pg">교과서 136~141쪽</span></div>
+
+  <h3>1. 유전자와 단백질</h3>
+  <ul>
+    <li><span class="fill">유전자</span>: 생물의 형질을 결정하는 <b>유전정보가 저장되어 있는 DNA의 특정 부분</b>.</li>
+    <li>특정 유전자는 특정 <span class="fill">단백질</span>에 대한 정보를 저장하며, 합성된 단백질의 작용으로 생물의 형질이 나타난다.</li>
+  </ul>
+  <div class="flow">
+    <span class="box">특정 유전자<br><small>(DNA)</small></span><span class="arr">→</span>
+    <span class="box">특정 단백질 합성</span><span class="arr">→</span>
+    <span class="box">단백질 기능 수행</span><span class="arr">→</span>
+    <span class="box">특정 형질 발현</span>
+  </div>
+  <div class="note">염색체 → DNA → (유전자 A·B…) → 각 유전자가 단백질 A·B를 만들고 → 형질 A·B로 나타남.</div>
+
+  <h3>2. 생명중심원리</h3>
+  <ul>
+    <li>생명체는 필요한 시기에 적절한 세포에서 유전자의 유전정보에 따라 <b>단백질 합성을 조절</b>하여 생명 시스템을 유지한다.</li>
+    <li><b>생명중심원리</b>: 세포에서 <b>DNA의 유전정보 → RNA → 단백질</b>로 전달된다는 유전정보의 흐름을 설명하는 원리.</li>
+    <li>DNA의 유전정보는 RNA를 통해 핵 밖으로 전달 → DNA는 <b>핵 속에 안전하게 보존</b>.</li>
+  </ul>
+  <div class="flow">
+    <span class="box">DNA<br><small>핵 속</small></span>
+    <span class="arr">— <b>전사</b> →</span>
+    <span class="box">RNA</span>
+    <span class="arr">— <b>번역</b> →</span>
+    <span class="box">단백질<br><small>아미노산</small></span>
+  </div>
+  <table>
+    <thead><tr><th>과정</th><th>내용</th><th>장소</th></tr></thead>
+    <tbody>
+      <tr><td class="lab"><span class="fill">전사</span></td><td>DNA의 유전정보가 RNA로 전달되는 과정</td><td><b>핵 속</b></td></tr>
+      <tr><td class="lab"><span class="fill">번역</span></td><td>RNA의 유전정보로부터 단백질이 합성되는 과정</td><td>세포질의 <b>라이보솜</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. 유전정보의 전달</h3>
+  <h4>(1) 유전부호</h4>
+  <table>
+    <thead><tr><th>구분</th><th>정의</th></tr></thead>
+    <tbody>
+      <tr><td class="lab"><span class="fill">3염기 조합</span><br>(트리플렛 코드)</td><td>DNA에서 1개의 아미노산을 지정하는 부호가 되는 <b>연속된 3개의 염기</b></td></tr>
+      <tr><td class="lab">코돈</td><td>RNA에서 1개의 아미노산을 지정하는 연속된 3개의 염기. 총 <span class="fill">64</span>종류 (4³). 한 종류의 아미노산을 지정하는 코돈은 여러 종류일 수 있다.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>(2) 전사와 번역</h4>
+  <table>
+    <thead><tr><th>과정</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">전사</td><td>이중나선 DNA 두 가닥 중 <b>한 가닥</b>의 염기에 <b>상보적인 염기</b>를 가진 뉴클레오타이드가 결합 → <span class="fill">RNA</span> 합성.</td></tr>
+      <tr><td class="lab">번역</td><td>전사된 RNA가 핵에서 나와 세포질의 <span class="fill">라이보솜</span>과 결합 → RNA의 <b>코돈</b>이 지정하는 아미노산이 <b>펩타이드 결합</b>으로 연결되어 단백질 합성.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>전사 시 염기 상보 결합 (꼭 외우기)</h4>
+  <table>
+    <thead><tr><th>DNA 염기</th><th>A</th><th>C</th><th>G</th><th>T</th></tr></thead>
+    <tbody>
+      <tr><td class="lab">↓ 전사 ↓ RNA 염기</td><td><b>U</b></td><td><b>G</b></td><td><b>C</b></td><td><b>A</b></td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>RNA에는 T 대신 U!</b> DNA의 A는 RNA에서 <b>U</b>로 전사된다(A→U). 나머지는 C↔G, G↔C, T→A. <br>예: DNA <code>A C G T</code> → RNA <code>U G C A</code>. RNA는 전사에 이용된 DNA 가닥과 <b>상보적</b>이다.</div>
+  <div class="note"><b>전체 흐름</b>: DNA 염기서열 →(전사)→ RNA 염기서열 →(번역)→ 단백질 아미노산 서열. 아미노산 서열대로 만들어진 폴리펩타이드가 구부러지고 접혀 <b>독특한 입체 구조의 단백질</b>이 합성된다.</div>
+
+  <div class="viz">
+    <h5>🧬 전사 변환기 — DNA → RNA <span class="tag">직접 입력해 보기</span></h5>
+    <div class="ctrl">
+      <label style="min-width:auto">DNA 가닥 입력 (A·T·G·C)
+        <input type="text" id="dna-in" value="ACGTTAGC" maxlength="20" style="width:200px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-family:Consolas,monospace;letter-spacing:2px;text-transform:uppercase">
+      </label>
+      <button class="btn p" id="dna-btn" style="align-self:flex-end">전사 ▶</button>
+    </div>
+    <p style="margin:6px 0 2px;font-size:.85rem;font-weight:700;color:var(--rock)">전사에 이용된 DNA 가닥</p>
+    <div class="dnaseq" id="dna-out"></div>
+    <p style="margin:10px 0 2px;font-size:.85rem;font-weight:700;color:var(--life)">합성된 RNA (상보적, T 대신 U)</p>
+    <div class="dnaseq" id="rna-out"></div>
+    <div class="note" style="margin-bottom:0">규칙: <b>A→U, T→A, G→C, C→G</b>. DNA의 A는 RNA에서 <b>U</b>가 된다(RNA에는 T가 없음). 색으로 짝을 확인해 보세요.</div>
+  </div>
+</section>
+
+<!-- ===================== 마무리 핵심 ===================== -->
+<section>
+  <div class="sec-head" style="background:linear-gradient(100deg,#0f2027,#2c5364)"><div class="num">★</div><h2>시험 직전 30초 체크리스트</h2></div>
+  <div class="grid2">
+    <div class="card t-earth"><h5>🌍 지구·지권</h5>
+      <ul style="margin:0">
+        <li>외핵=<b>액체</b> / 성층권=<b>오존층</b> / 외권=<b>태양에너지</b> 입구</li>
+        <li>탄소: 기권 CO₂·메테인 · 수권 탄산이온 · 지권 석회암·화석연료 · 생물권 유기물</li>
+        <li>지구 3대 에너지원: <b>태양(최대)</b>·지구내부(외핵→자기장)·조력(밀물썰물)</li>
+        <li>화산 <b>없는</b> 경계: 대륙–대륙 수렴형 · 보존형(변환단층)</li>
+        <li>환태평양 화산대 = 전 세계 화산의 <b>약 80%</b></li>
+      </ul>
+    </div>
+    <div class="card t-phys"><h5>⚙️ 역학</h5>
+      <ul style="margin:0">
+        <li>g=9.8 m/s² · v=gt · h=½gt² · 2gh=v²</li>
+        <li>수평 던지기: 수평=등속, 연직=등가속도, <b>동시 낙하</b></li>
+        <li>운동량 p=mv (kg·m/s) / 충격량 I=Ft=Δp (N·s)</li>
+        <li>충격량=F–t 그래프 <b>넓이</b> / 시간↑→힘↓ (충격 완화)</li>
+        <li>충격량 문제는 <b>방향(±부호)</b> 주의! (예제5: 294 N·s)</li>
+      </ul>
+    </div>
+    <div class="card t-life"><h5>🧬 생명</h5>
+      <ul style="margin:0">
+        <li>식물세포 only: <b>엽록체·세포벽</b>(+큰 액포)</li>
+        <li>확산=고→저(농도) / 삼투=저→고(물 이동)</li>
+        <li>효소=활성화에너지 <b>낮춤</b>, 기질 특이성, 재사용</li>
+        <li>생명중심원리: DNA →(전사·핵)→ RNA →(번역·라이보솜)→ 단백질</li>
+        <li>코돈 <b>64</b>종 / DNA→RNA: <b>A→U</b>, C→G, G→C, T→A</li>
+      </ul>
+    </div>
+    <div class="card t-rock"><h5>🔁 단원 관통 키워드</h5>
+      <ul style="margin:0">
+        <li>모든 단원의 공통 틀 = <b>‘시스템 = 상호작용 + 균형 유지’</b></li>
+        <li>지구·역학·생명 모두 “구성요소들이 에너지를 주고받으며 시스템 유지”</li>
+        <li>중력 → 지표·지구 주위 운동을 <b>하나의 가속도 운동</b>으로 통합</li>
+        <li>세포·생명도 효소·물질대사로 균형(항상성) 유지</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  📘 통합과학 — 시스템과 상호작용 | 교과서 96~141쪽 전 범위 · 손글씨 필기/예제 포함 · 빈칸 정답 복원<br>
+  스캔본 14쪽 전체를 흐름 순서대로 정리했습니다. 행운을 빌어요! 🍀
+</footer>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const r1=(x)=>Math.round(x*10)/10, r2=(x)=>Math.round(x*100)/100;
+
+/* ===== 1. 자유 낙하 ===== */
+(function(){
+  const tS=$('ff-t'),gS=$('ff-g'),ball=$('ff-ball'),vec=$('ff-vec');
+  function draw(){
+    const t=+tS.value,g=+gS.value;
+    const v=g*t, h=0.5*g*t*t, maxH=0.5*g*100;
+    $('ff-tv').textContent=t.toFixed(1); $('ff-gv').textContent=g.toFixed(1);
+    $('ff-v').textContent=r1(v); $('ff-h').textContent=r1(h);
+    $('ff-maxlbl').textContent=Math.round(maxH)+' m';
+    let cy=20+Math.min(1,h/maxH)*230; ball.setAttribute('cy',cy);
+    const vl=Math.min(60,8+v*0.5); vec.setAttribute('x1',40);vec.setAttribute('x2',40);
+    vec.setAttribute('y1',cy+11);vec.setAttribute('y2',cy+11+vl);
+    $('ff-s-g').textContent=g.toFixed(1);$('ff-s-v').textContent=r1(v);$('ff-s-h').textContent=r1(h);
+  }
+  tS.oninput=draw; gS.oninput=draw; draw();
+  let step=0;
+  $('ff-step').onclick=()=>{
+    step=step%4+1;
+    document.querySelectorAll('#s3 .stepbox').forEach(b=>b.classList.toggle('on',+b.dataset.s<=step));
+    $('ff-step').textContent= step<4?`단계 ${step}/4 ▶`:'다시 보기 ↺';
+  };
+  $('ff-play').onclick=()=>{
+    let t=0; const g=+gS.value; const iv=setInterval(()=>{
+      t+=0.15; if(t>=10){t=10;clearInterval(iv);} tS.value=t.toFixed(1); draw();
+    },40);
+  };
+})();
+
+/* ===== 2. 수평으로 던진 물체 (높이 축 0~200 m 고정 → 출발점 y가 내려감) ===== */
+(function(){
+  const vS=$('pj-v'),hS=$('pj-h'),path=$('pj-path'),ball=$('pj-ball'),vh=$('pj-vh'),vv=$('pj-vv2'),
+        hline=$('pj-hline'),hlbl=$('pj-hlbl');
+  const g=9.8, OX=40, TOPY=14, GROUNDY=210, HMAX=200; // 높이 축: 200 m(=TOPY) ~ 0 m(=GROUNDY) 고정
+  const vScale=(GROUNDY-TOPY)/HMAX;                    // 고정 px/m (세로)
+  const Yh=H=>GROUNDY-H*vScale;                        // 높이(m)→화면 y
+  function draw(prog){
+    const v=+vS.value, h=+hS.value;
+    const tf=Math.sqrt(2*h/g), R=v*tf;
+    $('pj-vv').textContent=v; $('pj-hv').textContent=h;
+    $('pj-t').textContent=r2(tf); $('pj-r').textContent=r1(R);
+    $('pj-vf').textContent=r1(Math.sqrt(v*v+(g*tf)*(g*tf)));
+    const launchY=Yh(h);
+    // 출발 높이선 (높이를 낮추면 아래로 내려옴)
+    hline.setAttribute('x1',OX);hline.setAttribute('y1',launchY);hline.setAttribute('x2',OX+72);hline.setAttribute('y2',launchY);
+    hlbl.setAttribute('y',launchY-6); hlbl.textContent='h = '+h+' m';
+    // 궤적: x=v·t (등속, 가로 동일 축척), 남은 높이=h-½g t² → 화면 y (세로 고정 축척)
+    let d='';
+    for(let i=0;i<=48;i++){const t=tf*i/48; const x=OX+v*t*vScale; const y=GROUNDY-(h-0.5*g*t*t)*vScale; d+=(i?'L':'M')+r1(x)+' '+r1(y);}
+    path.setAttribute('d',d);
+    // 공
+    const t=tf*prog, px=OX+v*t*vScale, py=GROUNDY-(h-0.5*g*t*t)*vScale;
+    ball.setAttribute('cx',px); ball.setAttribute('cy',py);
+    // 속도 벡터: 수평(일정), 연직(점점 길어짐)
+    const vk=1.8, hx=Math.min(70,v*vk), vy=Math.min(GROUNDY-py,(g*t)*vk);
+    vh.setAttribute('x1',px);vh.setAttribute('y1',py);vh.setAttribute('x2',px+hx);vh.setAttribute('y2',py);
+    vv.setAttribute('x1',px);vv.setAttribute('y1',py);vv.setAttribute('x2',px);vv.setAttribute('y2',py+vy);
+  }
+  vS.oninput=()=>draw(1); hS.oninput=()=>draw(1); draw(1);
+  $('pj-play').onclick=()=>{let p=0;const iv=setInterval(()=>{p+=0.035;if(p>=1){p=1;clearInterval(iv);}draw(p);},35);};
+})();
+
+/* ===== 3. 운동량·충격량 계산기 ===== */
+(function(){
+  const ids=['im-m','im-v1','im-v2','im-t'];
+  function calc(){
+    const m=+$('im-m').value,v1=+$('im-v1').value,v2=+$('im-v2').value,t=+$('im-t').value;
+    const p1=m*v1,p2=m*v2,I=p2-p1,F=t?I/t:0;
+    $('im-p1').textContent=r1(p1);$('im-p2').textContent=r1(p2);
+    $('im-I').textContent=r1(I)+' (크기 '+r1(Math.abs(I))+')';
+    $('im-F').textContent=r1(F);
+  }
+  ids.forEach(i=>$(i).oninput=calc); calc();
+})();
+
+/* ===== 4. 충격 완화 ===== */
+(function(){
+  const tS=$('cu-t'),bar=$('cu-bar'),lbl=$('cu-flbl'); const I=30,maxF=I/0.02;
+  function draw(){const t=+tS.value,F=I/t;$('cu-tv').textContent=t.toFixed(2);
+    const w=Math.max(20,Math.min(420,(F/maxF)*420)); bar.setAttribute('width',w);
+    lbl.setAttribute('x',Math.min(w+18,400)); lbl.textContent=Math.round(F)+' N';}
+  tS.oninput=draw; draw();
+})();
+
+/* ===== 5. 세포 소기관 클릭 ===== */
+(function(){
+  const info={
+    '핵':'<b>핵</b> — DNA가 있어 세포의 생명 활동을 조절. (동물·식물 공통)',
+    '마이토콘드리아':'<b>마이토콘드리아</b> — 세포 호흡으로 생명 활동에 필요한 에너지 생산. (공통)',
+    '소포체':'<b>소포체</b> — 합성된 단백질을 골지체나 다른 부위로 운반. (공통)',
+    '골지체':'<b>골지체</b> — 소포체에서 전달된 단백질을 세포 밖으로 분비. (공통)',
+    '라이보솜':'<b>라이보솜</b> — 단백질을 합성. (공통)',
+    '세포막':'<b>세포막</b> — 세포 안팎으로의 물질 출입을 조절(선택적 투과성). (공통)',
+    '액포':'<b>액포</b> — 물·색소·노폐물 저장. 식물세포에서 특히 크게 발달.',
+    '엽록체':'<b>엽록체</b> — 광합성으로 포도당 합성. <span class="small">식물 세포에만!</span>',
+    '세포벽':'<b>세포벽</b> — 세포 보호 및 형태 유지. <span class="small">식물 세포에만!</span>'
+  };
+  document.querySelectorAll('.hot[data-o]').forEach(el=>{
+    el.onclick=()=>{$('organelle-info').innerHTML=info[el.dataset.o]||el.dataset.o;};
+  });
+})();
+
+/* ===== 6. 세포막 인지질 2중층 생성 ===== */
+(function(){
+  const ht=$('heads-top'),hb=$('heads-bot'),tl=$('tails'); if(!ht)return;
+  const skip=x=>(x>200&&x<258)||(x>336&&x<384);
+  let s='';
+  for(let x=30;x<=440;x+=24){ if(skip(x))continue;
+    ht.innerHTML+=`<circle cx="${x}" cy="78" r="8" fill="#f1c40f" stroke="#d4ac0d"/>`;
+    hb.innerHTML+=`<circle cx="${x}" cy="142" r="8" fill="#f1c40f" stroke="#d4ac0d"/>`;
+    s+=`<line x1="${x-2}" y1="86" x2="${x-2}" y2="110" stroke="#999" stroke-width="2"/><line x1="${x+2}" y1="86" x2="${x+2}" y2="110" stroke="#999" stroke-width="2"/>`;
+    s+=`<line x1="${x-2}" y1="134" x2="${x-2}" y2="110" stroke="#999" stroke-width="2"/><line x1="${x+2}" y1="134" x2="${x+2}" y2="110" stroke="#999" stroke-width="2"/>`;
+  }
+  tl.innerHTML=s;
+})();
+
+/* ===== 7. 삼투 ===== */
+(function(){
+  const cS=$('os-c'),cell=$('os-cell'),arr=$('os-arrows');
+  function draw(){
+    const c=+cS.value; let label,desc,col,rx,ry,arrows='';
+    if(c>=45&&c<=55){label='등장액 (농도 같음)';desc='물 출입 균형 → 부피 변화 거의 없음';col='#e74c3c';rx=52;ry=34;$('os-cv').textContent='같음(등장)';}
+    else if(c<45){const k=(45-c)/45;label='저장액 (바깥 농도 낮음)';desc='물이 세포 안으로 ← 부피 증가 (터질 수 있음)';col='#e74c3c';rx=52+k*22;ry=34+k*16;$('os-cv').textContent='낮음(저장)';
+      arrows='<text x="60" y="105" font-size="18" fill="#1c5a85">→</text><text x="225" y="105" font-size="18" fill="#1c5a85">←</text>';}
+    else{const k=(c-55)/45;label='고장액 (바깥 농도 높음)';desc='물이 세포 밖으로 → 부피 감소 (쭈그러듦)';col='#a82c1c';rx=52-k*30;ry=34-k*20;$('os-cv').textContent='높음(고장)';
+      arrows='<text x="120" y="80" font-size="18" fill="#1c5a85">←</text><text x="170" y="135" font-size="18" fill="#1c5a85">→</text>';}
+    $('os-soln').textContent=label;$('os-desc').textContent=desc;
+    cell.setAttribute('rx',rx);cell.setAttribute('ry',ry);cell.setAttribute('fill',col);
+    arr.innerHTML=arrows;
+  }
+  cS.oninput=draw; draw();
+})();
+
+/* ===== 8. 효소 토글 ===== */
+(function(){
+  let on=true; const yes=$('enz-yes'),aey=$('ae-yes');
+  $('enz-toggle').onclick=()=>{on=!on; yes.style.display=on?'':'none'; aey.style.display=on?'':'none';
+    $('enz-toggle').textContent=on?'효소 효과 보기 ✓':'효소 없음 (느린 반응)';};
+})();
+
+/* ===== 9. 전사 변환기 DNA→RNA ===== */
+(function(){
+  const map={A:'U',T:'A',G:'C',C:'G'};
+  function run(){
+    const el=$('dna-in');
+    const raw=(el.value||'').toUpperCase().replace(/[^ATGC]/g,'');
+    if(el.value!==raw) el.value=raw;   // A·T·G·C 외 문자는 입력 즉시 제거
+    let dna='',rna='';
+    for(const ch of raw){dna+=`<b class="b${ch}">${ch}</b>`; rna+=`<b class="b${map[ch]}">${map[ch]}</b>`;}
+    $('dna-out').innerHTML=dna||'<span style="color:#999;font-size:.85rem">A·T·G·C 만 입력</span>';
+    $('rna-out').innerHTML=rna;
+  }
+  $('dna-btn').onclick=run; $('dna-in').oninput=run; run();
+})();
+</script>
+</body>
+</html>

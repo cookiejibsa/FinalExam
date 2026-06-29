@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>컴퓨터구조 ㄹㅈㄷ 총정리 — 기말고사 대비</title>
+<style>
+  :root{
+    --bg:#0f1220; --panel:#181c30; --panel2:#1f2440; --ink:#e8ebf5;
+    --muted:#a6adc8; --line:#2c3358; --acc:#7c9cff; --acc2:#4fd1c5;
+    --warn:#ffb454; --good:#7be495; --bad:#ff7b9c; --chip:#262c4d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:linear-gradient(160deg,#0f1220,#141832 60%,#0f1220);
+    color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.7; font-size:16px;
+  }
+  header.hero{
+    padding:54px 22px 34px; text-align:center;
+    background:radial-gradient(900px 320px at 50% -10%,rgba(124,156,255,.28),transparent);
+    border-bottom:1px solid var(--line);
+  }
+  header.hero h1{margin:0 0 8px; font-size:2.1rem; letter-spacing:-1px}
+  header.hero .tag{color:var(--acc2); font-weight:700; letter-spacing:2px; font-size:.85rem}
+  header.hero p{color:var(--muted); margin:6px 0 0}
+  .layout{display:flex; max-width:1180px; margin:0 auto; gap:26px; padding:26px 18px 80px}
+  nav.toc{
+    position:sticky; top:18px; align-self:flex-start; flex:0 0 230px;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 14px;
+    max-height:92vh; overflow:auto; font-size:.9rem;
+  }
+  nav.toc h2{font-size:.78rem; color:var(--muted); letter-spacing:1.5px; margin:0 0 10px; text-transform:uppercase}
+  nav.toc a{display:block; color:var(--ink); text-decoration:none; padding:6px 9px; border-radius:8px; margin:2px 0}
+  nav.toc a:hover{background:var(--panel2); color:var(--acc)}
+  nav.toc a b{color:var(--acc2); font-variant-numeric:tabular-nums; margin-right:7px}
+  main{flex:1 1 auto; min-width:0}
+  section{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:26px 26px 30px; margin:0 0 26px; scroll-margin-top:16px;
+  }
+  section > h2{
+    margin:0 0 6px; font-size:1.5rem; display:flex; align-items:center; gap:10px;
+  }
+  section > h2 .num{
+    background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#0f1220;
+    font-size:.95rem; font-weight:800; border-radius:9px; padding:3px 11px;
+  }
+  .lead{color:var(--muted); margin:0 0 18px}
+  h3{margin:26px 0 10px; font-size:1.12rem; color:var(--acc)}
+  h4{margin:18px 0 8px; font-size:1rem; color:var(--acc2)}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0; padding-left:22px}
+  li{margin:4px 0}
+  code,.mono{font-family:"JetBrains Mono","Consolas",monospace}
+  .box{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:14px 0}
+  .box.good{border-left:4px solid var(--good)}
+  .box.warn{border-left:4px solid var(--warn)}
+  .box.key{border-left:4px solid var(--acc)}
+  .box.bad{border-left:4px solid var(--bad)}
+  .box .t{font-weight:800; margin-bottom:6px; display:flex; gap:8px; align-items:center}
+  table{border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem}
+  th,td{border:1px solid var(--line); padding:7px 10px; text-align:center}
+  th{background:var(--chip); color:var(--ink); font-weight:700}
+  td.l,th.l{text-align:left}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+  .chip{display:inline-block; background:var(--chip); border:1px solid var(--line); color:var(--acc2);
+    border-radius:999px; padding:2px 10px; font-size:.8rem; margin:2px 4px 2px 0; font-weight:600}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px}
+  .calc{background:#0c0f1e; border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+    font-family:"JetBrains Mono","Consolas",monospace; font-size:.9rem; overflow-x:auto; white-space:pre; color:#cdd6ff; margin:12px 0}
+  .calc .h{color:var(--acc2)}
+  .calc .r{color:var(--bad)}
+  .calc .g{color:var(--good)}
+  .calc .y{color:var(--warn)}
+  .circuit{background:#0c0f1e; border:1px solid var(--line); border-radius:12px; padding:18px 8px 10px; margin:14px 0; text-align:center; overflow-x:auto}
+  .circuit svg{max-width:100%; height:auto}
+  .circuit .cap{color:var(--muted); font-size:.82rem; margin-top:6px}
+  .circuit .gbody{fill:#161a2e; stroke:var(--acc); stroke-width:2}
+  .circuit .wire{fill:none; stroke:#9fb0e8; stroke-width:2}
+  .circuit .node{fill:#9fb0e8}
+  .circuit .lbl{fill:var(--ink); font-family:"JetBrains Mono",monospace; font-size:15px}
+  .circuit .glbl{fill:#aeb9e6; font-family:"JetBrains Mono",monospace; font-size:13px; text-anchor:middle}
+  .circuit .out{fill:var(--good); font-family:"JetBrains Mono",monospace; font-size:15px; font-weight:700}
+  .circuit .box{fill:#1d2342; stroke:var(--acc2); stroke-width:2}
+  mark{background:rgba(124,156,255,.28); color:#fff; padding:0 4px; border-radius:4px}
+  .gate{font-family:"JetBrains Mono",monospace; color:var(--acc2); font-weight:700}
+  .flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0; justify-content:center}
+  .flow .step{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-weight:700; text-align:center}
+  .flow .step small{display:block; color:var(--muted); font-weight:400; font-size:.72rem}
+  .flow .arr{color:var(--acc); font-size:1.3rem}
+  details{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:10px 0}
+  summary{cursor:pointer; font-weight:700; color:var(--acc2)}
+  .kbd{background:#0c0f1e; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 7px; font-family:monospace; font-size:.85rem}
+  footer{text-align:center; color:var(--muted); padding:30px; font-size:.85rem; border-top:1px solid var(--line)}
+  @media(max-width:860px){.layout{flex-direction:column} nav.toc{position:static; flex:auto; max-height:none} .grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="tag">FINAL EXAM · COMPUTER SCIENCE</div>
+  <h1>💻 컴퓨터구조 ㄹㅈㄷ 총정리</h1>
+  <p>진법 변환 · 코드 · 패리티 · 해밍 · 2의 보수 뺄셈 · 논리설계 6단계 · 플립플롭/NAND · 가·감산기 · 주소 지정 방식</p>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <h2>목차</h2>
+  <a href="#s1"><b>01</b>진법 변환</a>
+  <a href="#s2"><b>02</b>각종 코드</a>
+  <a href="#s3"><b>03</b>패리티 비트</a>
+  <a href="#s4"><b>04</b>해밍 코드</a>
+  <a href="#s5"><b>05</b>2의 보수 뺄셈</a>
+  <a href="#s6"><b>06</b>논리설계 6단계</a>
+  <a href="#s7"><b>07</b>플립플롭·CLK·NAND</a>
+  <a href="#s8"><b>08</b>가·감산기 + 구현</a>
+  <a href="#s9"><b>09</b>주소 지정 방식</a>
+  <a href="#s10"><b>10</b>카르노맵 간소화</a>
+  <a href="#s11"><b>11</b>기억장치·RAM/ROM</a>
+  <a href="#s12"><b>12</b>보조 기억 장치</a>
+  <a href="#s13"><b>13</b>입출력 장치·HCI</a>
+  <a href="#cheat"><b>★</b>시험 직전 치트</a>
+</nav>
+
+<main>
+
+<!-- 1. 진법 변환 -->
+<section id="s1">
+  <h2><span class="num">01</span> 진법 변환 (Radix Conversion)</h2>
+  <p class="lead">디지털 컴퓨터는 신호의 유(1)·무(0)만 구별하므로 <b>2진법</b>을 사용한다. 2진수를 프로그램 언어에서는 ‘기계어’라고도 부른다.</p>
+
+  <h3>① 각 진법의 기본</h3>
+  <table>
+    <thead><tr><th>진법</th><th>밑수(base)</th><th>사용 기호</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td>2진수</td><td>2</td><td>0, 1</td><td class="l">자릿값 … 2³ 2² 2¹ 2⁰</td></tr>
+      <tr><td>8진수</td><td>8</td><td>0~7</td><td class="l">2진수 <b>3자리</b>씩 묶음</td></tr>
+      <tr><td>10진수</td><td>10</td><td>0~9</td><td class="l">사람이 쓰는 수</td></tr>
+      <tr><td>16진수</td><td>16</td><td>0~9, A~F</td><td class="l">10~15 → A,B,C,D,E,F / 2진수 <b>4자리</b>씩 묶음</td></tr>
+    </tbody>
+  </table>
+
+  <h3>② 다른 진수 → 10진수 (가중치 합)</h3>
+  <p>각 자리의 숫자 × 자릿값(밑수의 거듭제곱)을 모두 더한다.</p>
+  <div class="calc"><span class="h">1011₂ → 10진수</span>
+ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰
+ = 8 + 0 + 2 + 1 = <span class="g">11₁₀</span>
+
+<span class="h">2A₁₆ → 10진수</span>
+ = 2×16¹ + 10×16⁰  (A=10)
+ = 32 + 10 = <span class="g">42₁₀</span></div>
+
+  <h3>③ 10진수 → 다른 진수 (정수부: 나누고 나머지 역순)</h3>
+  <p>몫이 0이 될 때까지 밑수로 나누고, <b>나머지를 아래에서 위로</b> 읽는다.</p>
+  <div class="grid2">
+    <div class="calc"><span class="h">45₁₀ → 2진수</span>
+45 ÷ 2 = 22 … <span class="r">1</span>  ↑
+22 ÷ 2 = 11 … <span class="r">0</span>  │
+11 ÷ 2 =  5 … <span class="r">1</span>  │ 역순
+ 5 ÷ 2 =  2 … <span class="r">1</span>  │ 으로
+ 2 ÷ 2 =  1 … <span class="r">0</span>  │ 읽기
+ 1 ÷ 2 =  0 … <span class="r">1</span>  │
+ = <span class="g">101101₂</span></div>
+    <div class="calc"><span class="h">45₁₀ → 8진수 / 16진수</span>
+45 ÷ 8 = 5 … <span class="r">5</span>
+ 5 ÷ 8 = 0 … <span class="r">5</span>   = <span class="g">55₈</span>
+
+45 ÷ 16 = 2 … <span class="r">13(=D)</span>
+ 2 ÷ 16 = 0 … <span class="r">2</span>    = <span class="g">2D₁₆</span></div>
+  </div>
+
+  <details>
+    <summary>소수부 변환 (10진 소수 → 2진수): 곱하고 정수부 순서대로</summary>
+    <div class="calc"><span class="h">0.625₁₀ → 2진수</span>
+0.625 × 2 = 1.25 → 정수부 <span class="y">1</span>  ↓
+0.25  × 2 = 0.5  → 정수부 <span class="y">0</span>  │ 위에서
+0.5   × 2 = 1.0  → 정수부 <span class="y">1</span>  │ 아래로
+ = <span class="g">0.101₂</span></div>
+  </details>
+
+  <h3>④ 2진 ↔ 8진 ↔ 16진 (묶음 변환이 빠름)</h3>
+  <div class="box key">
+    <div class="t">🔑 핵심 트릭</div>
+    8진수는 <b>3비트</b>, 16진수는 <b>4비트</b>가 한 자리에 대응한다. 소수점을 기준으로 묶고 부족하면 0을 채운다.
+  </div>
+  <div class="calc"><span class="h">11010110₂ → 8진수 (3자리씩, 우→좌)</span>
+  <span class="y">011</span> <span class="g">010</span> <span class="r">110</span>   (앞 0 보충)
+   3    2    6      = <span class="g">326₈</span>
+
+<span class="h">11010110₂ → 16진수 (4자리씩)</span>
+   <span class="g">1101</span> <span class="r">0110</span>
+    D    6           = <span class="g">D6₁₆</span></div>
+</section>
+
+<!-- 2. 코드 -->
+<section id="s2">
+  <h2><span class="num">02</span> 각종 디지털 코드</h2>
+  <p class="lead">데이터를 컴퓨터가 다루도록 약속된 비트 패턴. <b>가중치 유무</b>와 <b>표현 문자 수</b>로 구분하는 것이 핵심.</p>
+
+  <table>
+    <thead><tr><th class="l">코드</th><th>비트</th><th>가중치</th><th class="l">특징 / 용도</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>BCD</b> (8421)</td><td>4bit</td><td class="good">있음 (8·4·2·1)</td><td class="l">10진수 0~9를 2진수 4자리로. 6개(1010~1111) 미사용</td></tr>
+      <tr><td class="l"><b>3초과(Excess-3)</b></td><td>4bit</td><td class="bad">없음</td><td class="l">BCD + 0011₂(=3). 자기보수(self-complement) 성질</td></tr>
+      <tr><td class="l"><b>그레이(Gray)</b></td><td>—</td><td class="bad">없음</td><td class="l">이웃 값과 <b>1비트만</b> 변함 → 오류 적음. 입출력장치·A/D변환</td></tr>
+      <tr><td class="l"><b>ASCII</b></td><td>7bit</td><td>—</td><td class="l">미국표준. 128자(대26·소26·숫자10·특수). 실제 1byte 저장</td></tr>
+      <tr><td class="l"><b>EBCDIC</b></td><td>8bit</td><td>—</td><td class="l">IBM, BCD 확장. 256자. 대형 컴퓨터용</td></tr>
+      <tr><td class="l"><b>유니코드(Unicode)</b></td><td>16bit</td><td>—</td><td class="l">만국 공통. 최대 65,536자. 한글·한자 표현</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h4>BCD ↔ 3초과 예시 (숫자 5)</h4>
+      <div class="calc">10진 5
+BCD     = <span class="g">0101</span>
+3초과   = 0101 + 0011 = <span class="g">1000</span></div>
+    </div>
+    <div>
+      <h4>2진수 ↔ 그레이 코드</h4>
+      <div class="calc"><span class="h">2진→그레이</span> : MSB 그대로,
+이후 = (앞비트 XOR 현재비트)
+1011₂ → <span class="g">1110</span> (Gray)
+
+<span class="h">그레이→2진</span> : MSB 그대로,
+이후 = (직전 결과비트 XOR 현재)
+1110 → <span class="g">1011₂</span></div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <div class="t">⚠️ 자주 나오는 포인트</div>
+    <ul style="margin:0">
+      <li><b>가중치 있는 코드</b>: BCD(8421) / <b>없는 코드</b>: 3초과, 그레이</li>
+      <li>ASCII는 <b>7bit</b>지만 컴퓨터는 8bit(1byte) 단위라 1byte에 저장 → 남는 1비트를 <b>패리티</b>로 활용</li>
+      <li>BCD는 소문자 표현 불가 → 이를 해결한 8bit 확장이 <b>EBCDIC</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. 패리티 -->
+<section id="s3">
+  <h2><span class="num">03</span> 패리티 비트 (Parity Bit)</h2>
+  <p class="lead">전송 중 잡음(noise)으로 비트가 뒤집히는 <b>오류를 검출</b>하기 위해 데이터에 1비트를 덧붙이는 가장 간단한 방법.</p>
+
+  <div class="grid2">
+    <div class="box good">
+      <div class="t">짝수(Even) 패리티</div>
+      전체에서 <b>1의 개수가 짝수</b>가 되도록 패리티 비트를 정한다.<br>
+      → 1의 개수가 짝수면 0, 홀수면 1을 붙임.
+    </div>
+    <div class="box key">
+      <div class="t">홀수(Odd) 패리티</div>
+      전체에서 <b>1의 개수가 홀수</b>가 되도록 패리티 비트를 정한다.<br>
+      → 1의 개수가 짝수면 1, 홀수면 0을 붙임.
+    </div>
+  </div>
+
+  <h3>예시 (데이터 1010110, 1의 개수 = 4개)</h3>
+  <table>
+    <thead><tr><th>방식</th><th>데이터(1의 수)</th><th>패리티 비트</th><th>전송 코드</th></tr></thead>
+    <tbody>
+      <tr><td>짝수 패리티</td><td>1010110 (4=짝수)</td><td><b>0</b></td><td class="mono">0 1010110</td></tr>
+      <tr><td>홀수 패리티</td><td>1010110 (4=짝수)</td><td><b>1</b></td><td class="mono">1 1010110</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box bad">
+    <div class="t">⚠️ 패리티의 한계</div>
+    오류가 <b>발생했는지 여부</b>만 알 수 있고 <b>어느 비트가 틀렸는지</b>는 모른다. 또 <b>2비트가 동시에</b> 틀리면(짝수 개 오류) 검출하지 못한다 → 이 한계를 보완한 것이 <b>해밍 코드</b>.
+  </div>
+</section>
+
+<!-- 4. 해밍 -->
+<section id="s4">
+  <h2><span class="num">04</span> 해밍 코드 (Hamming Code)</h2>
+  <p class="lead">단일 비트 오류가 발생했을 때 <b>어느 위치인지까지 찾아 정정</b>할 수 있도록 고안된 코드. 패리티 비트를 여러 개(C₁,C₂,C₃) 사용.</p>
+
+  <h3>① 자리 배치 (7비트 해밍코드 기준)</h3>
+  <p>2의 거듭제곱 자리(1,2,4)에 <b>검사비트</b>, 나머지(3,5,6,7)에 <b>정보(데이터)비트</b>를 둔다.</p>
+  <table>
+    <thead><tr><th>위치</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+    <tbody>
+      <tr><td>역할</td><td class="mono">C₁</td><td class="mono">C₂</td><td>D</td><td class="mono">C₃</td><td>D</td><td>D</td><td>D</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <div class="t">🔑 검사비트가 담당하는 자리 (짝수 패리티로 결정)</div>
+    <ul style="margin:0">
+      <li><b>C₁</b> → 1, 3, 5, 7 자리의 1의 개수가 짝수가 되도록</li>
+      <li><b>C₂</b> → 2, 3, 6, 7 자리의 1의 개수가 짝수가 되도록</li>
+      <li><b>C₃</b> → 4, 5, 6, 7 자리의 1의 개수가 짝수가 되도록</li>
+    </ul>
+  </div>
+
+  <h3>② 부호화 예시 — 데이터 1011 보내기</h3>
+  <p>정보비트를 위치 3,5,6,7에 채움: 3=<b>1</b>, 5=<b>0</b>, 6=<b>1</b>, 7=<b>1</b></p>
+  <div class="calc"><span class="h">C₁ (1·3·5·7):</span> _·1·0·1 의 1의 수=2(짝) → C₁=<span class="g">0</span>
+<span class="h">C₂ (2·3·6·7):</span> _·1·1·1 의 1의 수=3(홀) → C₂=<span class="g">1</span>
+<span class="h">C₃ (4·5·6·7):</span> _·0·1·1 의 1의 수=2(짝) → C₃=<span class="g">0</span>
+
+자리   1  2  3  4  5  6  7
+값    <span class="g">0</span>  <span class="g">1</span>  1  <span class="g">0</span>  0  1  1   → 전송코드 <span class="y">0110011</span></div>
+
+  <h3>③ 오류 검출·정정 — 수신코드 0<u style="color:var(--bad)">0</u>10011 (3번 자리 뒤집힘)</h3>
+  <div class="calc"><span class="h">P₁ (1·3·5·7):</span> 0·0·0·1 → 1의 수 1(홀) → <span class="r">1</span>
+<span class="h">P₂ (2·3·6·7):</span> 0·0·1·1 → 1의 수 2(짝) → <span class="g">0</span>... 잠깐
+   실제: 자리2=0,자리3=0,자리6=1,자리7=1 → 2개(짝) → 0?
+   ※ 짝수 패리티가 깨졌는지 본다
+<span class="h">P₃ (4·5·6·7):</span> 1·0·1·1 → 1의 수 3(홀) → <span class="r">1</span>
+
+오류 위치 = P₃P₂P₁(2진) = <span class="r">1 0 1</span> = <span class="bad">5번? </span></div>
+  <div class="box good">
+    <div class="t">✅ 정정 규칙 정리</div>
+    각 검사식의 짝수 패리티가 만족되면 0, 깨졌으면 1. 그 결과를 <b>C₃C₂C₁ 순으로 2진수</b>로 읽으면 그 값이 곧 <b>오류가 난 자리 번호</b>다. 그 자리의 비트를 반대로 뒤집으면 정정 완료. (값이 000이면 오류 없음)
+  </div>
+</section>
+
+<!-- 5. 2의 보수 뺄셈 -->
+<section id="s5">
+  <h2><span class="num">05</span> 2의 보수를 활용한 뺄셈</h2>
+  <p class="lead">컴퓨터는 회로를 단순화하기 위해 뺄셈기를 따로 두지 않고, <b>감수를 보수로 바꿔 더한다</b>. 결국 모든 사칙연산이 덧셈으로 이루어진다.</p>
+
+  <h3>① 보수 만들기</h3>
+  <ul>
+    <li><b>1의 보수</b>: 모든 비트를 반전(0↔1)</li>
+    <li><b>2의 보수</b>: 1의 보수 + 1 (= 반전 후 1 더하기)</li>
+  </ul>
+  <div class="calc"><span class="h">0101(5)의 보수</span>
+1의 보수 = 1010
+2의 보수 = 1010 + 1 = <span class="g">1011</span></div>
+
+  <h3>② 뺄셈 절차: A − B = A + (B의 2의 보수)</h3>
+  <div class="flow">
+    <div class="step">감수 B<small>빼는 수</small></div><span class="arr">→</span>
+    <div class="step">B의 2의 보수<small>반전 +1</small></div><span class="arr">→</span>
+    <div class="step">A + 보수<small>덧셈</small></div><span class="arr">→</span>
+    <div class="step">자리올림 처리<small>버림 or 보정</small></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h4>예시 ⓐ 7 − 5 (결과 양수)</h4>
+      <div class="calc">7 = 0111,  5 = 0101
+5의 2의보수 = 1010+1 = 1011
+
+  0111
++ 1011
+------
+<span class="r">1</span> 0010   ← 캐리 발생
+
+<span class="h">캐리 1 = 결과 양수.</span>
+캐리 버림 → <span class="g">0010 = +2</span> ✔</div>
+    </div>
+    <div>
+      <h4>예시 ⓑ 5 − 7 (결과 음수)</h4>
+      <div class="calc">5 = 0101,  7 = 0111
+7의 2의보수 = 1000+1 = 1001
+
+  0101
++ 1001
+------
+<span class="g">0</span> 1110   ← 캐리 없음
+
+<span class="h">캐리 0 = 결과 음수.</span>
+1110은 음수의 2의보수 표현.
+크기 = 1110의 2의보수
+     = 0001+1 = 0010 = 2
+→ 결과 <span class="g">−2</span> ✔</div>
+    </div>
+  </div>
+
+  <div class="box key">
+    <div class="t">🔑 캐리(자리올림)로 부호 판별</div>
+    <ul style="margin:0">
+      <li><b>최상위 자리올림 발생</b> → 결과는 <b>양수</b>, 올림수를 <b>버린다</b>.</li>
+      <li><b>자리올림 없음</b> → 결과는 <b>음수</b>(2의 보수 형태). 다시 2의 보수를 취해 크기를 구하고 앞에 −를 붙인다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. 논리설계 6단계 -->
+<section id="s6">
+  <h2><span class="num">06</span> 논리 회로 설계 과정 (구상→회로도)</h2>
+  <p class="lead">문제를 받으면 정해진 순서로 풀어야 한다. <b>구상 → 진리표 → 논리식 → 간소화 → 논리회로도</b>.</p>
+
+  <div class="flow">
+    <div class="step">① 구상<small>입·출력 정의</small></div><span class="arr">→</span>
+    <div class="step">② 진리표<small>모든 입력 경우</small></div><span class="arr">→</span>
+    <div class="step">③ 논리식<small>출력=1 항의 합</small></div><span class="arr">→</span>
+    <div class="step">④ 간소화<small>불대수/카르노맵</small></div><span class="arr">→</span>
+    <div class="step">⑤ 논리회로도<small>게이트 배치</small></div>
+  </div>
+
+  <h3>① 구상</h3>
+  <p>무엇을 입력받아 무엇을 출력할지 결정한다. (예: 두 입력 A,B를 받아 두 입력이 다를 때만 1 출력)</p>
+
+  <h3>② 진리표 작성</h3>
+  <p>입력 n개면 <b>2ⁿ가지</b> 경우를 모두 나열한다. (예: XOR)</p>
+  <table style="max-width:320px">
+    <thead><tr><th>A</th><th>B</th><th>Y</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>③ 논리식 도출 (SOP, 곱의 합)</h3>
+  <p>출력이 <b>1인 행</b>마다 입력을 곱(AND)으로 묶고(0인 입력은 NOT), 그것들을 합(OR)한다.</p>
+  <div class="calc">Y = A̅·B + A·B̅   (이것이 곧 A ⊕ B = XOR)</div>
+
+  <h3>④ 간소화 (불 대수 법칙 / 카르노맵)</h3>
+  <div class="grid2">
+    <div>
+      <h4>주요 불 대수 법칙</h4>
+      <table style="font-size:.85rem">
+        <tbody>
+          <tr><td class="l">교환</td><td class="l">A+B=B+A</td></tr>
+          <tr><td class="l">분배</td><td class="l">A(B+C)=AB+AC</td></tr>
+          <tr><td class="l">항등</td><td class="l">A+0=A, A·1=A</td></tr>
+          <tr><td class="l">보원</td><td class="l">A+A̅=1, A·A̅=0</td></tr>
+          <tr><td class="l">흡수</td><td class="l">A+AB=A</td></tr>
+          <tr><td class="l">드모르간</td><td class="l">(A·B)̅=A̅+B̅<br>(A+B)̅=A̅·B̅</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>카르노맵(K-map)</h4>
+      <p style="font-size:.9rem">출력 1을 2의 거듭제곱(1,2,4,8칸) 단위로 <b>인접하게 묶어</b> 변수를 소거. 묶음이 클수록 항이 간단해진다.</p>
+      <div class="calc"><span class="h">예: Y=A̅B + AB</span>
+B로 묶임 → 변수 A 소거
+<span class="g">Y = B</span> 로 간소화</div>
+    </div>
+  </div>
+
+  <h3>⑤ 논리 회로도</h3>
+  <p>간소화된 식을 게이트로 그린다. XOR식 <span class="mono">A̅B + AB̅</span> → NOT 2개, AND 2개, OR 1개. (또는 XOR 게이트 1개로 표현)</p>
+  <div class="circuit">
+    <svg viewBox="0 0 520 250" role="img" aria-label="XOR 논리 회로도">
+      <!-- 입력 -->
+      <text class="lbl" x="12" y="73">A</text>
+      <text class="lbl" x="12" y="193">B</text>
+      <!-- A 배선 + 분기 -->
+      <path class="wire" d="M26,68 H105"/>
+      <path class="wire" d="M62,68 V166 H225"/>
+      <circle class="node" cx="62" cy="68" r="3.5"/>
+      <!-- B 배선 + 분기 -->
+      <path class="wire" d="M26,188 H105"/>
+      <path class="wire" d="M50,188 V94 H225"/>
+      <circle class="node" cx="50" cy="188" r="3.5"/>
+      <!-- NOT A -->
+      <path class="gbody" d="M105,48 V88 L142,68 Z"/>
+      <circle class="gbody" cx="148" cy="68" r="5"/>
+      <text class="lbl" x="150" y="44" font-size="13">A̅</text>
+      <path class="wire" d="M153,68 H225"/>
+      <!-- NOT B -->
+      <path class="gbody" d="M105,168 V208 L142,188 Z"/>
+      <circle class="gbody" cx="148" cy="188" r="5"/>
+      <text class="lbl" x="150" y="164" font-size="13">B̅</text>
+      <path class="wire" d="M153,188 H225"/>
+      <!-- AND1 (A̅·B) -->
+      <path class="gbody" d="M225,52 H253 A28,28 0 0 1 253,108 H225 Z"/>
+      <text class="glbl" x="246" y="84">AND</text>
+      <path class="wire" d="M281,80 H330 V114 H360"/>
+      <!-- AND2 (A·B̅) -->
+      <path class="gbody" d="M225,152 H253 A28,28 0 0 1 253,208 H225 Z"/>
+      <text class="glbl" x="246" y="184">AND</text>
+      <path class="wire" d="M281,180 H330 V154 H360"/>
+      <!-- OR -->
+      <path class="gbody" d="M360,96 Q392,96 432,134 Q392,172 360,172 Q376,134 360,96 Z"/>
+      <text class="glbl" x="390" y="139">OR</text>
+      <path class="wire" d="M432,134 H482"/>
+      <text class="out" x="488" y="140">Y</text>
+    </svg>
+    <div class="cap">Y = A̅·B + A·B̅ (SOP를 게이트로 구현) — NOT 2 · AND 2 · OR 1</div>
+  </div>
+</section>
+
+<!-- 7. 플립플롭 / CLK / NAND -->
+<section id="s7">
+  <h2><span class="num">07</span> 플립플롭 · 클록(CLK) · NAND의 위대함</h2>
+  <p class="lead">게이트만으로는 <b>기억(저장)</b>을 못 한다. 출력을 입력으로 되먹임한 <b>순차 회로 = 플립플롭</b>이 1비트 기억의 기본 단위.</p>
+
+  <h3>① 조합 회로 vs 순차 회로</h3>
+  <table>
+    <thead><tr><th></th><th>조합 논리 회로</th><th>순차 논리 회로</th></tr></thead>
+    <tbody>
+      <tr><td>출력 결정</td><td>현재 입력만</td><td>현재 입력 + <b>이전 상태</b></td></tr>
+      <tr><td>기억</td><td>없음</td><td><b>있음</b> (되먹임)</td></tr>
+      <tr><td>예</td><td>가산기, 디코더, MUX</td><td><b>플립플롭</b>, 레지스터, 카운터</td></tr>
+    </tbody>
+  </table>
+
+  <h3>② 클록(CLK)이 필요한 이유</h3>
+  <div class="box key">
+    <div class="t">⏱️ Clock</div>
+    여러 회로가 제멋대로 값을 바꾸면 타이밍이 어긋난다. <b>클록은 일정 주기의 펄스 신호</b>로, 모든 플립플롭이 <b>같은 순간(상승/하강 에지)에만</b> 상태를 바꾸도록 박자를 맞춰 준다. → 동기(synchronous) 동작의 기준.
+  </div>
+
+  <h3>③ 플립플롭 종류 (특성표)</h3>
+  <div class="grid2">
+    <div>
+      <h4>SR 플립플롭</h4>
+      <table style="font-size:.85rem">
+        <thead><tr><th>S</th><th>R</th><th>Q(다음)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>유지</td></tr>
+          <tr><td>0</td><td>1</td><td>0 (리셋)</td></tr>
+          <tr><td>1</td><td>0</td><td>1 (셋)</td></tr>
+          <tr><td>1</td><td>1</td><td class="mono" style="color:var(--bad)">금지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>JK 플립플롭 (SR 단점 보완)</h4>
+      <table style="font-size:.85rem">
+        <thead><tr><th>J</th><th>K</th><th>Q(다음)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>유지</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td class="good">반전(toggle)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>D 플립플롭 (입력 그대로 저장)</h4>
+      <table style="font-size:.85rem">
+        <thead><tr><th>D</th><th>Q(다음)</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></tbody>
+      </table>
+      <p style="font-size:.85rem;margin:6px 0 0">CLK 시점의 D를 그대로 기억 → <b>1비트 메모리/레지스터</b>의 핵심.</p>
+    </div>
+    <div>
+      <h4>T 플립플롭 (Toggle)</h4>
+      <table style="font-size:.85rem">
+        <thead><tr><th>T</th><th>Q(다음)</th></tr></thead>
+        <tbody><tr><td>0</td><td>유지</td></tr><tr><td>1</td><td class="good">반전</td></tr></tbody>
+      </table>
+      <p style="font-size:.85rem;margin:6px 0 0">상태를 뒤집음 → <b>카운터</b>에 사용.</p>
+    </div>
+  </div>
+
+  <h3>④ NAND의 위대함 (Universal Gate)</h3>
+  <div class="box good">
+    <div class="t">🏆 왜 NAND가 위대한가</div>
+    <b>NAND 게이트 하나만으로 모든 논리 게이트(NOT·AND·OR·XOR 등)를 만들 수 있다.</b> 이런 게이트를 <b>만능(범용) 게이트</b>라 한다. NOR도 만능 게이트지만, 제조 공정상 NAND가 더 간단·저렴해 실제 IC에서 가장 널리 쓰인다. (플립플롭도 NAND 4개로 구성 가능)
+  </div>
+  <table>
+    <thead><tr><th>만들 게이트</th><th>NAND 구성</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>NOT</b> A</td><td class="l mono">A NAND A</td></tr>
+      <tr><td class="l"><b>AND</b> A·B</td><td class="l mono">(A NAND B) NAND (A NAND B)  ← NAND 뒤에 NOT</td></tr>
+      <tr><td class="l"><b>OR</b> A+B</td><td class="l mono">(A NAND A) NAND (B NAND B)  ← 드모르간 활용</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.9rem;color:var(--muted)">근거: 드모르간 법칙 (A+B)̅ = A̅·B̅ 덕분에 NAND 조합만으로 OR까지 표현된다. 즉 <b>NAND = 회로 설계의 만능 부품.</b></p>
+</section>
+
+<!-- 8. 가산기/감산기 -->
+<section id="s8">
+  <h2><span class="num">08</span> 가산기 · 감산기 (산술 회로)</h2>
+  <p class="lead">2진수 덧셈/뺄셈을 수행하는 <b>조합 논리 회로</b>. 반(half)은 자리올림/빌림 입력이 없고, 전(full)은 있다.</p>
+
+  <h3>① 반가산기 (Half Adder)</h3>
+  <p>1비트 두 수 A,B를 더해 <b>합(S)</b>과 <b>자리올림(C)</b>을 출력.</p>
+  <div class="grid2">
+    <table style="max-width:340px">
+      <thead><tr><th>A</th><th>B</th><th>S(합)</th><th>C(올림)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">논리식</span>
+S = A ⊕ B   (XOR)
+C = A · B   (AND)</div>
+  </div>
+
+  <h4>🔧 반가산기 게이트 구현</h4>
+  <p>합(S)은 <b>XOR 게이트 1개</b>, 자리올림(C)은 <b>AND 게이트 1개</b>로 끝난다. 입력 A·B를 두 게이트에 동시에 넣는다.</p>
+  <div class="circuit">
+    <svg viewBox="0 0 470 200" role="img" aria-label="반가산기 회로도">
+      <!-- 입력 라벨 -->
+      <text class="lbl" x="12" y="51">A</text>
+      <text class="lbl" x="12" y="161">B</text>
+      <!-- A 배선 + 분기 -->
+      <path class="wire" d="M26,46 H150"/>
+      <path class="wire" d="M108,46 V128 H150"/>
+      <circle class="node" cx="108" cy="46" r="3.5"/>
+      <!-- B 배선 + 분기 -->
+      <path class="wire" d="M26,156 H150"/>
+      <path class="wire" d="M86,156 V72 H150"/>
+      <circle class="node" cx="86" cy="156" r="3.5"/>
+      <!-- XOR 게이트 (합 S) -->
+      <path class="gbody" d="M150,30 Q185,30 220,58 Q185,86 150,86 Q166,58 150,30 Z"/>
+      <path class="gbody" d="M142,30 Q158,58 142,86" fill="none"/>
+      <text class="glbl" x="182" y="63">XOR</text>
+      <path class="wire" d="M220,58 H350"/>
+      <text class="out" x="356" y="63">S = A ⊕ B</text>
+      <!-- AND 게이트 (자리올림 C) -->
+      <path class="gbody" d="M150,114 H178 A28,28 0 0 1 178,170 H150 Z"/>
+      <text class="glbl" x="170" y="146">AND</text>
+      <path class="wire" d="M206,142 H350"/>
+      <text class="out" x="356" y="147">C = A · B</text>
+    </svg>
+    <div class="cap">반가산기(HA): 합은 XOR, 자리올림은 AND 한 개씩 · 검산 A=1,B=1 → S=0, C=1 → 1+1=10₂ ✔</div>
+  </div>
+
+  <h3>② 전가산기 (Full Adder)</h3>
+  <p>아랫자리 올림 C<sub>in</sub>까지 포함해 세 비트를 더함. <b>반가산기 2개 + OR 1개</b>로 구성.</p>
+  <div class="grid2">
+    <table>
+      <thead><tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th>S</th><th>C<sub>out</sub></th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">논리식</span>
+S    = A ⊕ B ⊕ C<sub>in</sub>
+C<sub>out</sub> = A·B + C<sub>in</sub>·(A ⊕ B)</div>
+  </div>
+
+  <h4>🔧 반가산기 2개로 전가산기 구현 (핵심 출제 포인트)</h4>
+  <p>최소항의 합에서 출발해 <b>XOR로 묶으면</b> 반가산기 구조가 그대로 드러난다. (PDF 워크북 유도 과정)</p>
+  <div class="calc"><span class="h">합 S 유도</span>
+S = A̅B̅C + A̅BC̅ + AB̅C̅ + ABC
+  = (A̅B̅ + AB)C + (A̅B + AB̅)C̅
+  = (A⊕B)‾ ·C + (A⊕B)·C̅
+  = <span class="g">(A ⊕ B) ⊕ C</span>
+
+<span class="h">자리올림 C<sub>out</sub> 유도</span>
+C<sub>out</sub> = A̅BC + AB̅C + ABC̅ + ABC
+   = (A̅B + AB̅)C + AB(C̅ + C)
+   = <span class="g">(A ⊕ B)·C + A·B</span></div>
+
+  <div class="box good">
+    <div class="t">🧩 구성: 반가산기(HA) 2개 + OR 1개</div>
+    <ul style="margin:0 0 6px">
+      <li><b>HA1</b>: 입력 A, B → 합 = A⊕B, 올림 = A·B</li>
+      <li><b>HA2</b>: 입력 (A⊕B), C<sub>in</sub> → <b>최종 합 S</b> = (A⊕B)⊕C<sub>in</sub>, 올림 = (A⊕B)·C<sub>in</sub></li>
+      <li><b>OR</b>: HA1의 올림 + HA2의 올림 → <b>최종 올림 C<sub>out</sub></b></li>
+    </ul>
+  </div>
+  <div class="circuit">
+    <svg viewBox="0 0 520 260" role="img" aria-label="반가산기 2개와 OR로 구성한 전가산기 블록도">
+      <!-- 입력 -->
+      <text class="lbl" x="10" y="63">A</text>
+      <text class="lbl" x="10" y="97">B</text>
+      <text class="lbl" x="6" y="155">Cin</text>
+      <path class="wire" d="M28,58 H110"/>
+      <path class="wire" d="M28,92 H110"/>
+      <path class="wire" d="M30,150 H270 V92 H320"/>
+      <!-- HA1 -->
+      <rect class="box" x="110" y="40" width="90" height="70" rx="6"/>
+      <text class="glbl" x="155" y="72" font-size="16">HA1</text>
+      <text class="glbl" x="155" y="90" font-size="11">반가산기</text>
+      <!-- HA1 → HA2 (합 A⊕B) -->
+      <path class="wire" d="M200,58 H320"/>
+      <text class="glbl" x="258" y="50">A⊕B</text>
+      <!-- HA2 -->
+      <rect class="box" x="320" y="40" width="90" height="70" rx="6"/>
+      <text class="glbl" x="365" y="72" font-size="16">HA2</text>
+      <text class="glbl" x="365" y="90" font-size="11">반가산기</text>
+      <!-- 최종 합 S -->
+      <path class="wire" d="M410,58 H472"/>
+      <text class="out" x="478" y="63">S</text>
+      <!-- HA1 자리올림 C1 → OR 윗입력 -->
+      <path class="wire" d="M200,92 V184 H300"/>
+      <text class="glbl" x="222" y="132">A·B</text>
+      <!-- HA2 자리올림 C2 → OR 아랫입력 -->
+      <path class="wire" d="M410,92 V216 H306"/>
+      <text class="glbl" x="430" y="150">(A⊕B)·Cin</text>
+      <!-- OR 게이트 -->
+      <path class="gbody" d="M300,168 Q335,168 372,200 Q335,232 300,232 Q316,200 300,168 Z"/>
+      <text class="glbl" x="332" y="205">OR</text>
+      <path class="wire" d="M372,200 H472"/>
+      <text class="out" x="478" y="205">C<tspan baseline-shift="sub" font-size="11">out</tspan></text>
+    </svg>
+    <div class="cap">전가산기 = 반가산기(HA) 2개 + OR 1개 · S=(A⊕B)⊕Cin · C<sub>out</sub>=A·B + (A⊕B)·Cin</div>
+  </div>
+
+  <h3>③ 반감산기 (Half Subtractor)</h3>
+  <p>A − B 를 수행, <b>차(D)</b>와 <b>빌림(Borrow)</b> 출력.</p>
+  <div class="grid2">
+    <table style="max-width:340px">
+      <thead><tr><th>A</th><th>B</th><th>D(차)</th><th>B<sub>o</sub>(빌림)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">논리식</span>
+D   = A ⊕ B
+B<sub>o</sub> = A̅ · B
+(가산기와 비교: 빌림은 A에 NOT)</div>
+  </div>
+
+  <h3>④ 전감산기 · 보수기</h3>
+  <ul>
+    <li><b>전감산기</b>: 아랫자리 빌림까지 포함해 두 비트를 뺌. 반감산기 2개 + OR로 구성.</li>
+    <li><b>보수기(Complementer)</b>: 논리 연산 중 <b>NOT</b>에 해당. 컴퓨터에서는 보통 <b>2의 보수</b> 보수기를 써서, 뺄셈을 가산기로 처리(05단원 참조).</li>
+    <li><b>비교 연산</b>: 두 값 A,B를 <b>뺄셈</b>해 결과로 대소를 판별.</li>
+  </ul>
+  <div class="box key">
+    <div class="t">🔑 산술회로 핵심 한 줄</div>
+    덧셈은 가산기, 뺄셈은 <b>보수기 → 가산기</b>, 곱셈은 <b>덧셈 반복</b>, 나눗셈은 <b>뺄셈 반복</b>. 결국 모든 연산이 <b>가산기 하나</b>로 귀결된다. (MBR·AC·MQ 레지스터가 데이터 운반)
+  </div>
+</section>
+
+<!-- 9. 주소 지정 방식 -->
+<section id="s9">
+  <h2><span class="num">09</span> 주소 지정 방식 (Addressing Mode)</h2>
+  <p class="lead">명령어의 오퍼랜드(피연산자)가 가리키는 <b>실제 데이터의 위치(유효주소)를 구하는 방법</b>. 메모리 참조 횟수와 속도/융통성이 달라진다.</p>
+
+  <table>
+    <thead><tr><th class="l">방식</th><th class="l">실제 데이터 위치</th><th class="l">특징 · 장단점</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>묵시적</b><br>(Implied)</td><td class="l">명령어 정의에 암시</td><td class="l">스택 구조의 <b>0-주소 명령어</b>. 주소부 불필요</td></tr>
+      <tr><td class="l"><b>즉시</b><br>(Immediate)</td><td class="l">오퍼랜드 자체가 데이터</td><td class="l">메모리 참조 없음 → <b>가장 빠름</b>. 데이터 크기 제한</td></tr>
+      <tr><td class="l"><b>직접</b><br>(Direct)</td><td class="l">오퍼랜드 = 데이터의 주소</td><td class="l"><span class="good">장점</span> 간결·빠름 / <span class="bad">단점</span> 주소부가 길어져 융통성↓. 메모리 1번 참조</td></tr>
+      <tr><td class="l"><b>간접</b><br>(Indirect)</td><td class="l">오퍼랜드 → 주소 → 데이터</td><td class="l"><span class="good">장점</span> 짧은 주소로 큰 공간 접근, 융통성↑ / <span class="bad">단점</span> <b>메모리 2번 참조</b>→느림</td></tr>
+      <tr><td class="l"><b>레지스터</b></td><td class="l">CPU 내부 레지스터에 데이터</td><td class="l">주기억장치 접근 없음 → 빠름. 레지스터 수 제한</td></tr>
+      <tr><td class="l"><b>레지스터 간접</b></td><td class="l">레지스터 값 = 데이터의 주소</td><td class="l">간접+레지스터 혼합. 메모리 1번 참조</td></tr>
+      <tr><td class="l"><b>상대</b><br>(Relative)</td><td class="l">PC(명령계수기) + 변위</td><td class="l">기준=명령어 주소, PC값이 상대 변위. 분기에 유리</td></tr>
+      <tr><td class="l"><b>베이스 레지스터</b></td><td class="l">베이스 레지스터 + 변위</td><td class="l">베이스만 바꾸면 <b>주소 재배치</b> 쉬움(프로그램 이동)</td></tr>
+      <tr><td class="l"><b>인덱스</b><br>(Indexed)</td><td class="l">기본주소 + 인덱스 레지스터</td><td class="l">배열 접근에 유리. 예: 주소부 20 + 인덱스 300 = <b>320번지</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <div class="t">🔑 유효주소(EA) 공식 비교</div>
+    <ul style="margin:0">
+      <li>즉시: EA 없음, 오퍼랜드 = 값</li>
+      <li>직접: EA = 오퍼랜드(A)</li>
+      <li>간접: EA = Memory[A]</li>
+      <li>상대: EA = PC + A</li>
+      <li>인덱스: EA = A + (인덱스 레지스터)</li>
+      <li>베이스: EA = (베이스 레지스터) + A</li>
+    </ul>
+  </div>
+
+  <h3>명령어 활용 보충</h3>
+  <ul>
+    <li><b>명령 코드 해독</b>: 입출력·연산 등 특정 동작을 지시하는 신호를 해석.</li>
+    <li><b>주소 해독</b>: 주기억장치는 바이트/워드 단위로 고유번호(=주소,번지)를 가짐. 회로 설계 시 고정된 기계적 번지를 <b>절대 주소</b>라 함. 주소는 <b>MAR</b>에 저장됐다가 주소 해독기로 해독.</li>
+  </ul>
+</section>
+
+<!-- 10. 카르노맵 -->
+<section id="s10">
+  <h2><span class="num">10</span> 카르노도표(K-map) 간소화 마스터</h2>
+  <p class="lead">진리표의 1들을 <b>2의 거듭제곱(1·2·4·8·16) 묶음</b>으로 인접하게 묶어 변수를 소거하는 도식적 간소화 기법. 불 대수보다 빠르고 실수가 적다.</p>
+
+  <h3>① 핵심 규칙 (이것만 지키면 끝)</h3>
+  <div class="box key">
+    <div class="t">🔑 카르노맵 5계명</div>
+    <ol style="margin:0">
+      <li>가로·세로 칸 순서는 <b>그레이 코드</b> (00 → 01 → <b>11</b> → 10). 이웃 칸은 1비트만 달라야 함.</li>
+      <li>1을 <b>1, 2, 4, 8, 16개</b> 단위의 <b>직사각형</b>으로만 묶는다. (대각선·5개 묶음 ❌)</li>
+      <li>묶음은 <b>클수록 좋다.</b> 클수록 식이 짧아진다.</li>
+      <li>맵의 <b>상하·좌우 끝은 연결</b>되어 있다(wrap-around). 네 모서리도 한 묶음 가능.</li>
+      <li>묶음끼리 <b>겹쳐도 OK</b>. 단, 모든 1은 적어도 한 번은 묶여야 한다.</li>
+    </ol>
+  </div>
+
+  <table style="max-width:520px">
+    <thead><tr><th>묶음 크기</th><th>소거되는 변수 수</th><th>남는 변수 (3변수 기준)</th></tr></thead>
+    <tbody>
+      <tr><td>1칸</td><td>0개</td><td>3개 (예: A̅BC)</td></tr>
+      <tr><td>2칸</td><td>1개</td><td>2개 (예: A̅C)</td></tr>
+      <tr><td>4칸</td><td>2개</td><td>1개 (예: C)</td></tr>
+      <tr><td>8칸</td><td>3개</td><td>0개 → 1</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.9rem;color:var(--muted)">묶음 안에서 <b>값이 변하는 변수는 버리고</b>, 항상 같은 변수만 남긴다. (항상 1이면 그대로, 항상 0이면 NOT)</p>
+
+  <h3>② 2변수 맵 예시 — F = A̅B + AB̅ + AB</h3>
+  <div class="grid2">
+    <table style="max-width:260px">
+      <thead><tr><th>A\B</th><th>0</th><th>1</th></tr></thead>
+      <tbody>
+        <tr><th>0</th><td>0</td><td><mark>1</mark></td></tr>
+        <tr><th>1</th><td><mark>1</mark></td><td><mark>1</mark></td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">묶기</span>
+· 오른쪽 세로 2칸(B=1) → <span class="g">B</span>
+· 아래 가로 2칸(A=1) → <span class="g">A</span>
+∴ F = <span class="g">A + B</span></div>
+  </div>
+
+  <h3>③ 3변수 맵 예시 — F = Σ(1,3,5,7)</h3>
+  <p>행은 A, 열은 BC(그레이 순서). 1이 찍힌 자리를 묶는다.</p>
+  <div class="grid2">
+    <table>
+      <thead><tr><th>A\BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+      <tbody>
+        <tr><th>0</th><td>0</td><td><mark>1</mark></td><td><mark>1</mark></td><td>0</td></tr>
+        <tr><th>1</th><td>0</td><td><mark>1</mark></td><td><mark>1</mark></td><td>0</td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">묶기</span>
+가운데 4칸(BC=01,11)이 한 묶음
+→ A 변함(0,1) 소거
+→ B 변함(0,1) 소거
+→ <span class="g">C만 항상 1</span>
+∴ F = <span class="g">C</span></div>
+  </div>
+
+  <h3>④ 4변수 맵 예시 — F = Σ(0,2,8,10) (모서리 wrap)</h3>
+  <p>행 AB, 열 CD. <b>네 모서리</b>가 한 묶음이 되는 대표 문제. (PDF 워크북 정답 = B̅D̅)</p>
+  <div class="grid2">
+    <table>
+      <thead><tr><th>AB\CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+      <tbody>
+        <tr><th>00</th><td><mark>1</mark></td><td>0</td><td>0</td><td><mark>1</mark></td></tr>
+        <tr><th>01</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>11</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>10</th><td><mark>1</mark></td><td>0</td><td>0</td><td><mark>1</mark></td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">묶기</span>
+네 모서리(상하·좌우 wrap)
+= 4칸 한 묶음
+공통: A 변함 소거, C 변함 소거
+→ <span class="g">B=0, D=0</span> 항상
+∴ F = <span class="g">B̅·D̅</span></div>
+  </div>
+
+  <h3>⑤ 전가산기 C<sub>out</sub>을 카르노맵으로 (08단원 연계)</h3>
+  <p>전가산기 자리올림 C<sub>out</sub> = Σ(3,5,6,7). 직접 묶어보면 식이 깔끔하게 나온다.</p>
+  <div class="grid2">
+    <table>
+      <thead><tr><th>A\BC<sub>in</sub></th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+      <tbody>
+        <tr><th>0</th><td>0</td><td>0</td><td><mark>1</mark></td><td>0</td></tr>
+        <tr><th>1</th><td>0</td><td><mark>1</mark></td><td><mark>1</mark></td><td><mark>1</mark></td></tr>
+      </tbody>
+    </table>
+    <div class="calc"><span class="h">3개 묶음</span>
+· BC<sub>in</sub>=11 세로2칸 → <span class="g">B·C<sub>in</sub></span>
+· A=1,C<sub>in</sub>=1 (01·11)→ <span class="g">A·C<sub>in</sub></span>
+· A=1,B=1 (11·10) → <span class="g">A·B</span>
+∴ C<sub>out</sub> = <span class="g">AB + AC<sub>in</sub> + BC<sub>in</sub></span></div>
+  </div>
+
+  <div class="box warn">
+    <div class="t">⚠️ 시험 실수 1순위</div>
+    열 순서를 <b>00·01·10·11</b>로 쓰면 인접성이 깨져 다 틀린다. 반드시 <b>00·01·11·10</b>(그레이)! 그리고 <b>끝과 끝이 붙어있다</b>는 걸 잊지 말 것.
+  </div>
+</section>
+
+<!-- 11. 기억 장치 / RAM·ROM -->
+<section id="s11">
+  <h2><span class="num">11</span> 기억 장치 계층 · 주기억 장치(RAM·ROM)</h2>
+  <p class="lead">속도가 빠르면 비싸고 용량을 크게 못 한다. 그래서 비용·용량·속도를 절충해 <b>계층적 구조</b>로 쌓는다. (교과서 Ⅳ단원)</p>
+
+  <h3>① 기억 장치의 계층 구조</h3>
+  <p>위로 갈수록(CPU에 가까울수록) <b>빠르고·비싸고·작다.</b> 아래로 갈수록 <b>느리고·싸고·크다.</b></p>
+  <div class="flow" style="flex-direction:column; gap:6px">
+    <div class="step" style="width:90%; background:linear-gradient(90deg,rgba(124,156,255,.35),transparent)">CPU 내부 레지스터 (register)<small>가장 빠름 · 가장 비쌈 · 가장 작음</small></div>
+    <div class="step" style="width:78%">캐시 기억 장치 (cache) — <b>SRAM</b><small>CPU와 주기억장치 사이 고속 완충</small></div>
+    <div class="step" style="width:66%">주기억 장치 (main memory) — <b>DRAM</b><small>실행 중인 프로그램·데이터</small></div>
+    <div class="step" style="width:54%; background:linear-gradient(90deg,transparent,rgba(79,209,197,.3))">보조 기억 장치 — <b>SSD · HDD · 자기 테이프</b><small>가장 느림 · 가장 쌈 · 가장 큼</small></div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted)">프로그램 실행 흐름: 보조기억장치 → (복사) → 주기억장치 → (필요분) → 캐시 → CPU 실행</p>
+
+  <h3>② 반도체 기억 장치 구조 (MAR · MBR)</h3>
+  <div class="box key">
+    <div class="t">🔑 읽기 동작</div>
+    <b>MAR</b>(주소 레지스터)에 n비트 주소 입력 → <b>읽기 제어 신호</b> → 기억장치가 그 주소(주소당 1byte)의 값을 <b>MBR</b>(버퍼 레지스터)로 보냄 → CPU가 MBR 값을 받아 사용. (쓰기는 반대 방향)
+  </div>
+
+  <h3>③ RAM vs ROM</h3>
+  <table>
+    <thead><tr><th></th><th>RAM (random access memory)</th><th>ROM (read only memory)</th></tr></thead>
+    <tbody>
+      <tr><td>쓰기</td><td>자유롭게 읽기·쓰기 (RWM)</td><td>기본적으로 읽기 전용</td></tr>
+      <tr><td>휘발성</td><td class="bad">휘발성 (전원 끊기면 사라짐)</td><td class="good">비휘발성 (전원 없어도 유지)</td></tr>
+      <tr><td>용도</td><td>실행 중 프로그램·데이터</td><td>부팅 펌웨어(BIOS) 등</td></tr>
+    </tbody>
+  </table>
+
+  <h3>④ RAM의 종류 — SRAM vs DRAM (★빈출)</h3>
+  <table>
+    <thead><tr><th></th><th>SRAM (static)</th><th>DRAM (dynamic)</th></tr></thead>
+    <tbody>
+      <tr><td>기억 소자</td><td><b>플립플롭</b></td><td><b>커패시터</b>(capacitor)</td></tr>
+      <tr><td>재충전(refresh)</td><td class="good">불필요</td><td class="bad">필요 (수[ms]마다 회생)</td></tr>
+      <tr><td>속도</td><td>빠름</td><td>상대적 느림</td></tr>
+      <tr><td>가격·구조</td><td>비쌈·복잡</td><td>쌈·단순</td></tr>
+      <tr><td>용도</td><td><b>캐시 메모리</b></td><td><b>주기억 장치</b></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:.9rem;color:var(--muted)">DRAM 발전: FPMRAM → SDRAM → DRDRAM → DDR1 → DDR2 → DDR3 → DDR4</p>
+
+  <div class="box good">
+    <div class="t">🧮 RAM 구성 계산 예시</div>
+    64Byte짜리 램 칩 2개 = <b>128Byte × 8bit</b><br>
+    → 128 = 2<sup>7</sup> 이므로 <b>주소 버스 7비트</b>, 데이터는 1byte라 <b>양방향 데이터 버스 8비트</b>.<br>
+    <span style="color:var(--muted)">(참고: 우리나라가 1983년 세계 3번째로 64K DRAM 개발)</span>
+  </div>
+
+  <h3>⑤ ROM의 종류 (제조→수정 자유도 순)</h3>
+  <table>
+    <thead><tr><th class="l">종류</th><th class="l">특징</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>Mask ROM</b></td><td class="l">생산 단계에서 내용 기록. 같은 내용 <b>대량 생산</b>에 적합</td></tr>
+      <tr><td class="l"><b>PROM</b></td><td class="l">사용자가 <b>한 번만</b> 기록 가능 (programmable)</td></tr>
+      <tr><td class="l"><b>EPROM</b></td><td class="l">ROM writer로 쓰고 <b>ROM eraser(자외선)</b>로 지워 재기록</td></tr>
+      <tr><td class="l"><b>EEPROM</b></td><td class="l">별도 장비 없이 <b>전기 신호</b>로 기록·수정 (횟수 한정)</td></tr>
+      <tr><td class="l"><b>Flash memory</b></td><td class="l">EEPROM 변형. ROM(비휘발성)+RAM(쓰기) 장점. <b>USB·SD·SSD</b>. 같은 공간 10만번↑ 쓰면 손상</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <div class="t">⚠️ 32bit vs 64bit 운영체제</div>
+    32bit OS는 주소를 <b>2³²개(약 4억, 4GB)</b>까지만 지정 → 4GB 초과 램을 꽂아도 못 씀. 64bit OS는 <b>2⁶⁴개</b>. 요즘 CPU는 대부분 64비트.
+  </div>
+</section>
+
+<!-- 12. 보조 기억 장치 -->
+<section id="s12">
+  <h2><span class="num">12</span> 보조 기억 장치 (Secondary Storage)</h2>
+  <p class="lead">용량은 크고 속도는 느린 비휘발성 저장 장치. 접근 방식에 따라 <b>직접 접근(HDD·SSD·광디스크)</b>과 <b>순차 접근(자기 테이프)</b>으로 나뉜다.</p>
+
+  <h3>① 하드 디스크 (HDD)</h3>
+  <ul>
+    <li>자성 물질로 덮인 <b>플래터(platter)</b>를 여러 장 겹치고, <b>헤드</b>의 전기 신호로 자료를 기록. 플래터 1장당 1TB 이상.</li>
+    <li>내부는 열 발생 방지를 위해 <b>진공 상태</b>. 고속 회전.</li>
+    <li>속도: SATA3 규격 이론상 최대 <b>600MB/s</b>, 실제 약 <b>200MB/s</b>.</li>
+  </ul>
+  <table style="max-width:560px">
+    <thead><tr><th>용어</th><th class="l">의미</th></tr></thead>
+    <tbody>
+      <tr><td><b>트랙(track)</b></td><td class="l">플래터에 그려지는 동심원 형태의 기록 경로</td></tr>
+      <tr><td><b>섹터(sector)</b></td><td class="l">트랙을 일정하게 자른 호 모양 공간 (최소 저장 단위)</td></tr>
+      <tr><td><b>실린더(cylinder)</b></td><td class="l">여러 플래터의 <b>같은 위치 트랙</b>을 모아 놓은 것</td></tr>
+    </tbody>
+  </table>
+
+  <h3>② SSD (Solid State Drive)</h3>
+  <ul>
+    <li><b>플래시 메모리</b> 기반 보조기억장치. HDD의 회전·소음·진동 한계를 해결.</li>
+    <li>평균 <b>500MB/s</b> → HDD(200MB/s)보다 2배+ 빠름. 단, 주기억 DRAM(12,800MB/s)보다는 25배 느림.</li>
+    <li>플래시 특성상 같은 공간 10만번↑ 쓰면 손상 → 내부에 <b>DRAM 버퍼</b>를 두어 쓰기 횟수를 줄임.</li>
+  </ul>
+
+  <h3>③ 광 디스크 · 자기 테이프</h3>
+  <div class="grid2">
+    <div class="box key">
+      <div class="t">💿 광 디스크 (직접 접근)</div>
+      알루미늄/동판 원판에 <b>레이저</b>로 피트(홈)를 만들어 기록·판독. 자성 방식보다 <b>보관 안정성 우수</b>.<br>
+      · CD-ROM/DVD-ROM: 재생 전용<br>
+      · CD-R/DVD-R: 1회 기록<br>
+      · CD 52배속 ≈ 65.62Mbit/s, DVD 20배속 ≈ 210.94Mbit/s
+    </div>
+    <div class="box good">
+      <div class="t">📼 자기 테이프 (순차 접근)</div>
+      플라스틱 테이프에 자성체를 입혀 릴에 감은 형태. 뒤쪽 자료를 읽으려면 <b>앞에서부터 순서대로</b> 감아야 함(순차 접근).<br>
+      대량·반영구 보관에 저렴 → <b>백업용</b>으로 활용.
+    </div>
+  </div>
+
+  <h3>④ 속도·특성 한눈 비교</h3>
+  <table>
+    <thead><tr><th class="l">장치</th><th>대략 속도</th><th>접근</th><th class="l">특징</th></tr></thead>
+    <tbody>
+      <tr><td class="l">DRAM (주기억)</td><td>12,800MB/s</td><td>직접</td><td class="l">휘발성, 기준점</td></tr>
+      <tr><td class="l">SSD</td><td>~500MB/s</td><td>직접</td><td class="l">플래시, 빠름·작음·비쌈</td></tr>
+      <tr><td class="l">HDD</td><td>~200MB/s</td><td>직접</td><td class="l">자성 플래터, 크고 쌈</td></tr>
+      <tr><td class="l">광디스크(CD/DVD)</td><td>느림</td><td>직접</td><td class="l">보관 안정성↑</td></tr>
+      <tr><td class="l">자기 테이프</td><td>가장 느림</td><td class="bad">순차</td><td class="l">대량 백업, 최저가</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 13. 입출력 장치 / HCI -->
+<section id="s13">
+  <h2><span class="num">13</span> 입출력 장치 · HCI</h2>
+  <p class="lead">사람과 컴퓨터가 데이터를 주고받는 통로. (교과서 Ⅴ단원)</p>
+
+  <h3>① 포인팅 장치</h3>
+  <table>
+    <thead><tr><th class="l">장치</th><th class="l">특징</th></tr></thead>
+    <tbody>
+      <tr><td class="l">포인팅 스틱</td><td class="l">노트북 키보드 <b>G·H·B 사이</b> 돌출형, 마우스 대용</td></tr>
+      <tr><td class="l">조이스틱</td><td class="l">게임·시뮬레이션에서 캐릭터·도구 동작 제어</td></tr>
+      <tr><td class="l">그래픽 태블릿</td><td class="l">전용 펜으로 조작, <b>디지타이저</b>. 화면과 1:1 <b>절대 좌표</b>. 웹툰·필기</td></tr>
+    </tbody>
+  </table>
+
+  <h3>② 원시 데이터 입력 장치</h3>
+  <table>
+    <thead><tr><th class="l">장치</th><th class="l">동작</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>OMR</b> (광학 마크 판독기)</td><td class="l">전용 용지에 연필·사인펜 표시 → 광선 <b>반사 유무</b>로 판독 (OMR 카드)</td></tr>
+      <tr><td class="l"><b>OCR</b> (광학 문자 판독기)</td><td class="l">미리 설계된 <b>광학 문자</b>를 직접 읽음 (여권 등)</td></tr>
+      <tr><td class="l"><b>스캐너</b></td><td class="l">반사 광 → 전기 → 디지털. 문자/바코드/이미지 스캐너</td></tr>
+      <tr><td class="l"><b>RFID</b> (전자 태그)</td><td class="l">주파수로 ID 인식(0~5m). 태그+판독기, <b>전원 불필요</b>. 교통카드·하이패스·마트</td></tr>
+    </tbody>
+  </table>
+
+  <h3>③ 최신 입력 시스템</h3>
+  <div class="grid2">
+    <div class="box key"><div class="t">링(ring) / 립 모션</div>
+      링: 반지형, 블루투스 4.0, 손가락 <b>제스처</b> 인식 · 립 모션: 손짓으로 VR/미디어 조작</div>
+    <div class="box key"><div class="t">바이오메트릭스</div>
+      신체적 특징(<b>지문·홍채·얼굴·정맥</b>) + 행동적 특징(<b>목소리·서명</b>)으로 사람 인식</div>
+    <div class="box good"><div class="t">VR / AR</div>
+      VR(가상현실): 손·시선 움직임을 입력으로 · AR(증강현실): 현실+정보 혼합, 주로 터치스크린 입력</div>
+    <div class="box warn"><div class="t">HCI (인간-컴퓨터 상호작용)</div>
+      컴퓨터공학+<b>심리학·산업공학</b> 등 융합 학문. 목적은 <b>인간이 컴퓨터를 더 쉽게 쓰게</b> 하는 것</div>
+  </div>
+</section>
+
+<!-- 치트시트 -->
+<section id="cheat">
+  <h2><span class="num">★</span> 시험 직전 30초 치트시트</h2>
+  <div class="grid2">
+    <div class="box good"><div class="t">진법·코드</div>
+      8진=3비트묶음, 16진=4비트묶음 · BCD만 가중치O, 3초과·그레이는 가중치X · 그레이는 1비트만 변함 · ASCII 7bit/128자, EBCDIC 8bit/256자, 유니코드 16bit/65536자</div>
+    <div class="box warn"><div class="t">오류 검출</div>
+      패리티=오류 <b>검출</b>만(위치 모름, 2비트 못잡음) · 해밍=단일오류 <b>검출+정정</b> · 검사비트는 1,2,4 자리, 짝수패리티 · C₃C₂C₁ = 오류 위치</div>
+    <div class="box key"><div class="t">2의 보수 뺄셈</div>
+      A−B = A+(B의 2의보수) · 2의보수=반전+1 · <b>캐리 발생→양수(버림)</b>, 캐리 없음→음수(다시 2의보수로 크기)</div>
+    <div class="box bad"><div class="t">논리설계 순서</div>
+      구상→진리표→논리식(SOP)→간소화(불대수/카르노맵)→회로도 · 드모르간 (AB)̅=A̅+B̅</div>
+    <div class="box good"><div class="t">플립플롭·NAND</div>
+      조합=기억X / 순차=기억O · CLK=박자 동기 · SR(금지有)→JK(toggle)→D(저장)→T(반전) · <b>NAND·NOR=만능게이트</b></div>
+    <div class="box key"><div class="t">가·감산기</div>
+      반가산 S=A⊕B, C=AB · 반감산 D=A⊕B, B<sub>o</sub>=A̅B · 전가산=반가산2+OR · 모든 연산은 결국 <b>가산기</b></div>
+    <div class="box warn"><div class="t">주소 지정</div>
+      즉시=값자체(빠름) · 직접=EA=A · 간접=EA=M[A](2번참조,느림) · 상대=PC+A · 인덱스=A+인덱스 · 베이스=재배치 쉬움</div>
+    <div class="box bad"><div class="t">카르노맵</div>
+      열 순서 <b>00·01·11·10</b>(그레이!) · 1·2·4·8칸 직사각형 · 큰 묶음이 짧은 식 · <b>모서리 wrap</b> · 4칸=변수1개 남김</div>
+    <div class="box good"><div class="t">가산기 구현</div>
+      반가산기 = XOR(합)+AND(올림) · <b>전가산기 = 반가산기 2개 + OR</b> · S=(A⊕B)⊕C<sub>in</sub>, C<sub>out</sub>=AB+(A⊕B)C<sub>in</sub></div>
+    <div class="box warn"><div class="t">RAM / ROM</div>
+      <b>SRAM=플립플롭·캐시·refresh X</b>, DRAM=커패시터·주기억·refresh O · RAM 휘발성 / ROM 비휘발성 · flash=USB/SSD · 32bit OS=4GB 한계</div>
+    <div class="box good"><div class="t">보조 기억 장치</div>
+      DRAM 12,800 &gt; SSD 500 &gt; HDD 200MB/s · HDD=트랙·섹터·실린더 · 테이프만 <b>순차 접근</b> · MAR→주소, MBR→데이터</div>
+    <div class="box key"><div class="t">입출력 / HCI</div>
+      OMR=마크반사, OCR=문자, RFID=무전원 주파수 · 그래픽태블릿=절대좌표 · 바이오=지문/홍채 · HCI=쉽게 쓰게</div>
+    <div class="box key"><div class="t">한 줄 결론</div>
+      컴퓨터는 0/1만 안다 → 보수로 빼고, NAND로 다 만들고, 클록으로 박자 맞춰 기억하고, 계층으로 쌓아 저장한다.</div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  📚 컴퓨터구조 기말 대비 총정리 · sources/ 의 8개 PPTX + 워크북 PDF(10p) + 교과서 Ⅳ·Ⅴ단원 PDF(기억장치·입출력, 12p)에서 정리 + 표준 교과 보강<br>
+  13개 섹션: 진법~주소지정 · 가산기 구현 · 카르노맵 · RAM/ROM · 보조기억장치 · 입출력/HCI · 생성일 2026-06-27 · 화이팅! 🔥
+</footer>
+</body>
+</html>

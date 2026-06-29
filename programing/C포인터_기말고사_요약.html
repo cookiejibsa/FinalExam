@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C언어 포인터·배열 기말고사 핵심 요약</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #1a1a1a;
+    background: #e9edf1;
+    padding: 24px 12px;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 32px 38px 36px 38px;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px rgba(20,48,74,0.12);
+  }
+  h1 {
+    font-size: 26px;
+    text-align: center;
+    margin: 0 0 6px 0;
+    color: #14304a;
+  }
+  .subtitle {
+    text-align: center;
+    color: #5a6b7a;
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 18px;
+    background: #14304a;
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 5px;
+    margin: 26px 0 11px 0;
+  }
+  h3 {
+    font-size: 15px;
+    color: #14304a;
+    border-left: 4px solid #2c7fb8;
+    padding-left: 9px;
+    margin: 17px 0 7px 0;
+  }
+  .star { color: #c0392b; font-weight: bold; }
+  code, pre {
+    font-family: 'D2Coding','DejaVu Sans Mono','Consolas',monospace;
+    font-size: 12.5px;
+  }
+  pre {
+    background: #f4f6f8;
+    border: 1px solid #d8e0e6;
+    border-radius: 5px;
+    padding: 10px 13px;
+    margin: 7px 0;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+  .inline-code {
+    background: #eef2f5;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #b3361e;
+    font-family: 'D2Coding','DejaVu Sans Mono','Consolas',monospace;
+    font-size: 12.5px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  th, td { border: 1px solid #c4d0d8; padding: 6px 9px; text-align: left; }
+  th { background: #dce6ec; color: #14304a; }
+  .key {
+    background: #fff5e6;
+    border: 1px solid #f0c674;
+    border-radius: 5px;
+    padding: 9px 12px;
+    margin: 9px 0;
+  }
+  .out { color: #1a7a3a; font-weight: bold; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .concept {
+    background: #eaf4fb;
+    border-left: 3px solid #2c7fb8;
+    padding: 7px 11px;
+    margin: 6px 0;
+    border-radius: 0 5px 5px 0;
+  }
+  .summary-box {
+    background: #14304a;
+    color: #fff;
+    padding: 15px 19px;
+    border-radius: 7px;
+    margin: 12px 0;
+  }
+  .summary-box h2 { background: none; padding: 0; margin: 0 0 9px 0; color: #ffd479; }
+  .summary-box table th { background: #2c5070; color: #fff; }
+  .summary-box table td { color: #fff; border-color: #3a5a78; }
+  .summary-box .inline-code { background: #2c5070; color: #ffd479; }
+  @media (max-width: 600px) {
+    body { padding: 10px 4px; }
+    .wrap { padding: 20px 16px 24px 16px; }
+    h1 { font-size: 21px; }
+    pre, code, .inline-code { font-size: 11.5px; }
+    table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+
+<h1>C언어 포인터·배열 기말고사 핵심 요약</h1>
+<div class="subtitle">1장 ~ 9장 총정리 &nbsp;|&nbsp; "이름은 주소다, *로 풀면 값, &amp;로 묶으면 주소"</div>
+
+<!-- ===================== 1장 ===================== -->
+<h2>1장 · char형 변수와 주소/값 연산</h2>
+
+<h3>1-1. char형 크기와 출력</h3>
+<pre>char c = 'A';
+printf("%d\n", sizeof(c));   // <span class="out">1</span>
+printf("%c\n", c);           // <span class="out">A</span></pre>
+<div class="concept">char형은 무조건 <b>1바이트</b>. <span class="inline-code">%c</span>는 문자로, <span class="inline-code">%d</span>는 정수(ASCII)로 출력. 'A'를 %d로 찍으면 <b>65</b>.</div>
+
+<h3>1-11 / 1-12. char → int 형변환 (암시적 / 명시적)</h3>
+<pre>char c = 5;   int n;
+n = c;          // 암시적 → <span class="out">5</span>
+n = (int) c;    // 명시적 → <span class="out">5</span> (결과 동일)</pre>
+<div class="concept">작은 타입(char)→큰 타입(int)은 손실 없이 자동 변환. 명시/암시 결과가 같다. <b>함정:</b> <span class="inline-code">char c = 5</span>는 문자 '5'가 아니라 숫자 5.</div>
+
+<h3>1-14. 주소(&amp;)와 값(*) 연산자 <span class="star">★</span></h3>
+<pre>char c = 'A';
+printf("%x\n", &c);      // 주소 12ff7c (16진수)
+printf("%c %c\n", c, *&c);   // <span class="out">A A</span></pre>
+<table>
+<tr><th>표현</th><th>의미</th><th>자료형</th></tr>
+<tr><td><span class="inline-code">c</span></td><td>값 (65, 'A')</td><td>char</td></tr>
+<tr><td><span class="inline-code">&amp;c</span></td><td>주소 (12ff7c)</td><td>char*</td></tr>
+<tr><td><span class="inline-code">*&amp;c</span></td><td>다시 값 (A)</td><td>char</td></tr>
+</table>
+<div class="key"><b>핵심 등식:</b> <span class="inline-code">*&amp;c == c</span> &nbsp;(&amp;와 *는 서로 역연산)</div>
+
+<!-- ===================== 1장 후반 ===================== -->
+<h2>1장 (심화) · 오버플로 & 바이트 접근</h2>
+
+<h3>1-18. char 범위 초과 대입 → 잘림(오버플로) <span class="star">★★</span></h3>
+<pre>char c;
+c = 321;   // 0x141
+printf("%x %c\n", c, c);   // <span class="out">41 A</span></pre>
+<div class="concept">char는 1바이트라 <b>하위 1바이트만</b> 남는다. 321=<span class="inline-code">0x141</span> → 상위 잘림 → <span class="inline-code">0x41</span>=65='A'. <b>왜 65가 저장되는가?</b>가 단골 서술.</div>
+
+<h3>1-21. (char*)로 int를 1바이트씩 접근 → 리틀엔디안 <span class="star">★★★</span></h3>
+<pre>int n = 0x44434241;
+((char*)&n)[0] → <span class="out">65 A</span>   ((char*)&n)[2] → <span class="out">67 C</span>
+((char*)&n)[1] → <span class="out">66 B</span>   ((char*)&n)[3] → <span class="out">68 D</span></pre>
+<table>
+<tr><th>주소</th><th>저장값</th><th>인덱스</th><th>문자</th></tr>
+<tr><td>12ff7c</td><td>0x41</td><td>[0]</td><td>A (65)</td></tr>
+<tr><td>12ff7d</td><td>0x42</td><td>[1]</td><td>B (66)</td></tr>
+<tr><td>12ff7e</td><td>0x43</td><td>[2]</td><td>C (67)</td></tr>
+<tr><td>12ff7f</td><td>0x44</td><td>[3]</td><td>D (68)</td></tr>
+</table>
+<div class="key"><b>리틀엔디안:</b> <span class="inline-code">0x44434241</span>인데 [0]이 0x44가 아니라 <b>0x41</b>! 바이트가 역순으로 저장됨. &nbsp;<span class="inline-code">((char*)&amp;n)[0] == *(char*)&amp;n</span></div>
+
+<!-- ===================== 2장 ===================== -->
+
+<h2>2장 · 포인터와 sizeof</h2>
+
+<h3>2-1 / 2-2. char 포인터 vs int 포인터 <span class="star">★</span></h3>
+<pre>char c='A';  char *cp=&c;   →  c, *cp 둘 다 'A'
+int  n=20;   int  *np=&n;   →  n, *np 둘 다 20</pre>
+<table>
+<tr><th>출력</th><th>char (2-1)</th><th>int (2-2)</th></tr>
+<tr><td>값, 역참조값</td><td>A A</td><td>20 20</td></tr>
+<tr><td>sizeof(타입), sizeof(포인터)</td><td><b>1 4</b></td><td><b>4 4</b></td></tr>
+</table>
+<div class="key"><b>함정:</b> 포인터는 타입과 무관하게 <b>항상 4바이트</b>(32비트). char는 1이라 <span class="inline-code">1 4</span>, int는 우연히 자기도 4라 <span class="inline-code">4 4</span>로 보일 뿐. <span class="inline-code">sizeof(char*) == sizeof(int*) == 4</span></div>
+
+<!-- ===================== 3장 ===================== -->
+<h2>3장 · 배열과 포인터의 연결</h2>
+
+<h3>3-3 / 3-14. 배열 크기 <span class="star">★</span></h3>
+<pre>char carr[5]   → sizeof <span class="out">5</span>     int iarr[5]  → sizeof <span class="out">20</span>
+char carr2[2][3] → sizeof <span class="out">6</span>   carr2[0] → sizeof <span class="out">3</span> (한 행)</pre>
+<div class="concept"><span class="inline-code">sizeof(배열)</span> = 원소크기 × 개수. 원소 개수 = <span class="inline-code">sizeof(arr)/sizeof(arr[0])</span>. 2차원에서 <span class="inline-code">carr2[0]</span>은 <b>한 행</b>의 크기.</div>
+
+<h3>3-5 / 3-9. 배열 이름 = 첫 원소 주소 <span class="star">★★★</span></h3>
+<pre>char carr[5]={'A','B','C','D','E'};
+*carr, *(carr+1), *(carr+2) ...   →  <span class="out">A B C D E</span>
+
+int iarr[5]={10,20,30,40,50};   // 아래 세 줄 모두 동일 출력
+iarr[i]  ==  *(iarr+i)  ==  *&iarr[i]   →  <span class="out">10 20 30 40 50</span></pre>
+<div class="key"><b>핵심 등식:</b> <span class="inline-code">arr[i] == *(arr+i) == *&amp;arr[i]</span> &nbsp;— 컴파일러가 <span class="inline-code">p[i]</span>와 <span class="inline-code">*(p+i)</span>를 완전히 같게 해석.</div>
+
+<!-- ===================== 4장 ===================== -->
+
+<h2>4장 · 2차원 배열 & 포인터 산술 심화</h2>
+
+<h3>3-23. 2차원 배열 = 이중 포인터 <span class="star">★★</span></h3>
+<pre>char carr2[2][2]={'A','B','C','D'};
+carr2[0][0]=**carr2          carr2[1][0]=**(carr2+1)
+carr2[0][1]=*(*carr2+1)      carr2[1][1]=*(*(carr2+1)+1)</pre>
+<div class="key"><b>핵심 등식:</b> <span class="inline-code">carr2[i][j] == *(*(carr2+i)+j)</span> &nbsp;— 바깥 * = 행 선택, 안쪽 * = 열 선택. <span class="inline-code">carr2</span>(2차원 주소)→<span class="inline-code">*carr2</span>(1차원 주소)→<span class="inline-code">**carr2</span>(값).</div>
+
+<h3>4-1. 포인터에도 [] 사용 가능</h3>
+<pre>char c='A'; char *cp=&c;
+printf("%c %c %c\n", c, *cp, cp[0]);   // <span class="out">A A A</span></pre>
+<div class="concept"><span class="inline-code">cp[0] == *cp == *(cp+0)</span>. 포인터에 []를 쓰면 역참조와 같다.</div>
+
+<h3>4-6. 포인터 이동 + 음수 인덱스 <span class="star">★★★ (최고난도)</span></h3>
+<pre>char carr[6]={'A','B','C','D','E','F'};
+char *cp=carr;</pre>
+<table>
+<tr><th>cp 위치</th><th>코드</th><th>출력</th></tr>
+<tr><td>carr (A)</td><td>cp[0]~cp[5]</td><td><b>A B C D E F</b></td></tr>
+<tr><td>carr+5 (F)</td><td>cp[0],cp[-1]..cp[-5]</td><td><b>F E D C B A</b></td></tr>
+<tr><td>carr+3 (D)</td><td>cp[-3]..cp[0]..cp[2]</td><td><b>A B C D E F</b></td></tr>
+</table>
+<div class="key"><b>음수 인덱스:</b> <span class="inline-code">cp[-n] == *(cp-n)</span> (뒤로 이동, 가능함!). <b>cp의 기준점(carr+몇)이 핵심</b> — 기준 바꿔 출력 묻는 변형이 거의 확실.</div>
+
+<!-- ===================== 4장 후반 (배열 포인터) ===================== -->
+
+<h2>4장 (심화) · 배열 포인터 <span class="star">(*ap)[n]</span></h2>
+
+<h3>4-10 / 4-12. 1차원을 2차원처럼 접근 <span class="star">★★</span></h3>
+<pre>char carr[4]={'A','B','C','D'};
+char (*ap)[2] = (char(*)[2]) carr;
+ap[0][0]=A  ap[0][1]=B  ap[1][0]=C  ap[1][1]=D</pre>
+<table>
+<tr><th>선언 부분</th><th>의미</th></tr>
+<tr><td><span class="inline-code">(*ap)</span></td><td>① 배열 포인터 변수 (괄호 필수!)</td></tr>
+<tr><td><span class="inline-code">[2]</span></td><td>② ap+1 시 건너뛸 원소 개수(2개)</td></tr>
+<tr><td><span class="inline-code">(char(*)[2])</span></td><td>③ 형변환</td></tr>
+</table>
+<div class="concept"><span class="inline-code">char (*ap)[2]</span>(배열 포인터) ≠ <span class="inline-code">char *ap[2]</span>(포인터 배열). <b>괄호 유무가 결정적.</b></div>
+
+<h3>4-11. 포인터 점프 단위 <span class="star">★★★ (이 단원 최고 함정)</span></h3>
+<pre>char carr[4]; char (*ap)[2]=(char(*)[2])carr;
+sizeof(carr), sizeof(ap)  →  <span class="out">4 4</span>
+carr, ap          →  <span class="out">12ff7c 12ff7c</span>  (같은 시작주소)
+ap, ap[0]         →  <span class="out">12ff7c 12ff7c</span>
+ap+1, ap[0]+1     →  <span class="out">12ff7e 12ff7d</span>  ← 다름!</pre>
+<div class="key"><b>핵심:</b> 같은 주소라도 +1 점프 단위가 다르다. <span class="inline-code">ap+1</span>은 <b>행 단위(2바이트)</b> 점프 → 12ff7e. <span class="inline-code">ap[0]+1</span>은 <b>원소 단위(1바이트)</b> 점프 → 12ff7d. (int 버전 4-12는 2×4=8바이트 점프)</div>
+
+<!-- ===================== 5장 ===================== -->
+<h2>5장 · 문자열</h2>
+
+<h3>5-6. puts()로 문자열 출력 <span class="star">★</span></h3>
+<pre>char *str = "ABCDEFG";
+puts(str);    → <span class="out">ABCDEFG</span>      puts(str+2);  → <span class="out">CDEFG</span>
+puts(str+1);  → <span class="out">BCDEFG</span>       puts(str+3);  → <span class="out">DEFG</span></pre>
+<div class="concept">문자열은 char 포인터. <span class="inline-code">str</span>은 첫 글자 주소. <span class="inline-code">str+n</span>은 n글자 잘라낸 위치. puts는 그 지점부터 <b>널 문자(\0)</b>까지 출력. <span class="inline-code">puts(str+4)</span> → EFG.</div>
+
+<!-- ===================== 6장 + 9장 ===================== -->
+
+<h2>6장 · 구조체</h2>
+
+<h3>6-4. 구조체 멤버 접근 3가지 <span class="star">★★</span></h3>
+<pre>struct _point { int x; int y; };
+struct _point p1 = {10, 10};
+p1.x, p1.y            →  <span class="out">(10, 10)</span>
+(&p1)->x, (&p1)->y    →  <span class="out">(10, 10)</span>
+(*&p1).x, (*&p1).y    →  <span class="out">(10, 10)</span></pre>
+<table>
+<tr><th>표기</th><th>언제 쓰나</th></tr>
+<tr><td><span class="inline-code">p1.x</span></td><td>구조체 <b>변수</b>일 때 (점)</td></tr>
+<tr><td><span class="inline-code">(&amp;p1)->x</span></td><td>구조체 <b>주소(포인터)</b>일 때 (화살표)</td></tr>
+<tr><td><span class="inline-code">(*&amp;p1).x</span></td><td>주소를 *로 풀어서 점</td></tr>
+</table>
+<div class="key"><b>핵심 등식:</b> <span class="inline-code">p->x == (*p).x</span> &nbsp;— 화살표는 <span class="inline-code">(*).</span>의 축약형.</div>
+
+<h2>9장 · 함수 포인터</h2>
+
+<h3>9-8. 함수 포인터로 함수 호출 <span class="star">★★</span></h3>
+<pre>void fplus(int n1,int n2){ printf("%d + %d = %d\n",n1,n2,n1+n2); }
+void fminus(int n1,int n2){ printf("%d - %d = %d\n",n1,n2,n1-n2); }
+
+void (*fp)(int,int);          // 함수 포인터 선언
+fp = fplus;  fp(10,10);       → <span class="out">10 + 10 = 20</span>
+fp = fminus; fp(10,10);       → <span class="out">10 - 10 = 0</span></pre>
+<table>
+<tr><th>선언 부분</th><th>의미</th></tr>
+<tr><td><span class="inline-code">void</span></td><td>반환값 타입(없음)</td></tr>
+<tr><td><span class="inline-code">(*fp)</span></td><td>함수 포인터 변수</td></tr>
+<tr><td><span class="inline-code">(int,int)</span></td><td>int 매개변수 2개</td></tr>
+</table>
+<div class="concept">함수 이름(fplus)은 그 함수의 <b>시작 주소</b>. fp에 함수를 담아 <span class="inline-code">fp()</span>로 호출. &nbsp;<span class="inline-code">void fplus(int,int);</span>(함수 원형)과 <span class="inline-code">void (*fp)(int,int);</span>(함수 포인터 선언) 구분 — 괄호 유무.</div>
+
+<!-- ===================== 총정리 ===================== -->
+
+<div class="summary-box">
+<h2>⭐ 최종 암기 — 핵심 등식 모음</h2>
+<table>
+<tr><th>대상</th><th>핵심 등식</th></tr>
+<tr><td>변수</td><td><span class="inline-code">*&amp;c == c</span></td></tr>
+<tr><td>1차원 배열</td><td><span class="inline-code">arr[i] == *(arr+i) == *&amp;arr[i]</span></td></tr>
+<tr><td>2차원 배열</td><td><span class="inline-code">arr[i][j] == *(*(arr+i)+j)</span></td></tr>
+<tr><td>포인터</td><td><span class="inline-code">cp[i] == *(cp+i)</span> (음수 가능)</td></tr>
+<tr><td>배열 포인터</td><td><span class="inline-code">(*ap)[n]</span> — ap+1은 n개 점프</td></tr>
+<tr><td>구조체</td><td><span class="inline-code">p->x == (*p).x</span></td></tr>
+<tr><td>함수</td><td>함수이름 = 주소, <span class="inline-code">fp()</span>로 호출</td></tr>
+</table>
+</div>
+
+<h3>꼭 외울 ASCII</h3>
+<div class="key"><b>A=65=0x41, &nbsp; B=66=0x42, &nbsp; C=67=0x43, &nbsp; D=68=0x44</b> &nbsp;(연속이라 외우기 쉬움)</div>
+
+<h3>가장 자주 틀리는 함정 TOP 3</h3>
+<table>
+<tr><th>#</th><th>슬라이드</th><th>함정 내용</th></tr>
+<tr><td>1</td><td>1-18</td><td><b>char 오버플로:</b> 321 → 0x41 → 'A' (하위 1바이트만 남음)</td></tr>
+<tr><td>2</td><td>1-21</td><td><b>리틀엔디안:</b> 0x44434241 → [0]=0x41 → A,B,C,D (역순 저장)</td></tr>
+<tr><td>3</td><td>4-11</td><td><b>점프 단위:</b> ap+1(2칸) ≠ ap[0]+1(1칸) → 주소 다름</td></tr>
+</table>
+
+<h3>출제 유형별 대비</h3>
+<ul>
+<li><b>출력 예측:</b> 위 등식 적용해 손으로 메모리 그려서 풀기 (특히 4-6, 4-11)</li>
+<li><b>서술형:</b> "왜 이 결과가 나오는가" — 오버플로/리틀엔디안/점프단위 설명 준비</li>
+<li><b>빈칸 채우기:</b> 인덱스 표기 ↔ 포인터 표기 변환 (arr[i] ↔ *(arr+i))</li>
+<li><b>선언 해석:</b> <span class="inline-code">char (*ap)[2]</span>, <span class="inline-code">void (*fp)(int,int)</span> 의미 풀이</li>
+</ul>
+
+
+</div>
+</body>
+</html>

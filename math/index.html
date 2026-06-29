@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수학 시험지 · 5종</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+      svg: { fontCache: 'global' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>📐 수학 시험지</h1>
+        <div class="sub">복소수·이차방정식 / 이차함수 / 방정식과 부등식 / 경우의 수 / 행렬 — 전 유형 수록</div>
+      </div>
+    </header>
+    <div id="app"></div>
+  </div>
+  <script src="problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
